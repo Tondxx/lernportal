@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrale – Übungsraum</title>
+<link rel="stylesheet" href="../katex.min.css">
+<link rel="stylesheet" href="../katex-fonts.css?v=1">
+<script src="../katex.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1c2230; --mut:#5d6677; --line:#dfe3ea;
+  --acc:#2457d6; --acc-bg:#e8eefc; --ok:#17803d; --ok-bg:#e3f5ea; --bad:#b42318; --bad-bg:#fde8e6;
+  --warn-bg:#fff4d6; --warn:#7a5b00; --pos:#2e8b57; --neg:#c0392b;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151c; --card:#1b2029; --ink:#e8ebf2; --mut:#9aa3b5; --line:#2c3341;
+    --acc:#7aa2ff; --acc-bg:#1d2a4a; --ok:#58d68d; --ok-bg:#16301f; --bad:#ff8a80; --bad-bg:#3a1a18;
+    --warn-bg:#3a3014; --warn:#f2d27a; --pos:#58d68d; --neg:#ff8a80;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:900px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+header p{margin:0;color:var(--mut)}
+.prog{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;background:var(--acc-bg);color:var(--acc);font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:900px;margin:0 auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;font:inherit;font-size:.92rem;cursor:pointer}
+nav button[aria-current="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:900px;margin:0 auto;padding:16px}
+section{display:none}
+section.on{display:block}
+h2{font-size:1.25rem;margin:8px 0 12px}
+h3{font-size:1.05rem;margin:0 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.merke{border-left:4px solid var(--acc)}
+.merke h3{color:var(--acc)}
+.box ul,.box ol{margin:6px 0 6px 20px;padding:0}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.task.done{border-color:var(--ok)}
+.task .tt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.task .tt span.tag{font-size:.78rem;color:var(--mut)}
+.task.done .tt span.tag{color:var(--ok);font-weight:600}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.inp label{display:block;font-size:.92rem;margin-bottom:3px}
+.inp input[type=text],.inp select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.inp input.ok,.inp select.ok{border-color:var(--ok);background:var(--ok-bg)}
+.inp input.bad,.inp select.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb{font-size:.85rem;margin-top:3px;min-height:1.1em}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button,.tool button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.btns button.pri,.tool button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.tipps{margin-top:10px}
+.tipp{background:var(--warn-bg);color:var(--ink);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.95rem}
+.tipp b{color:var(--warn)}
+.sol{margin-top:12px;background:var(--acc-bg);border-radius:10px;padding:10px 14px;display:none}
+.sol.on{display:block}
+.sol table{border-collapse:collapse;margin:8px 0}
+.sol td,.sol th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.summary{font-weight:600;margin-top:8px}
+canvas{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.demo .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+.demo label{font-size:.92rem}
+.demo input[type=range]{width:180px}
+.demo select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.res{background:var(--bg);border-radius:8px;padding:8px 12px;margin-top:8px;overflow-x:auto}
+.leg{font-size:.85rem;color:var(--mut);margin-top:4px}
+.tool textarea{width:100%;min-height:110px;font:15px/1.4 ui-monospace,Consolas,monospace;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.steps{font-size:.92rem}
+.steps div{margin:6px 0;overflow-x:auto}
+.klist{list-style:none;margin:0;padding:0}
+.klist li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.klist li:last-child{border-bottom:0}
+.klist a{color:var(--acc);cursor:pointer;text-decoration:underline}
+.pill{font-size:.78rem;padding:1px 8px;border-radius:99px;background:var(--bg);color:var(--mut);white-space:nowrap}
+.pill.full{background:var(--ok-bg);color:var(--ok)}
+.small{font-size:.88rem;color:var(--mut)}
+table.bt{border-collapse:collapse;width:100%;font-size:.92rem}
+table.bt td,table.bt th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+@media print{nav,.btns,.tipps{display:none}section{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Integrale – Übungsraum</h1>
+  <p>Grundkurs Mathe, Jahrgang 12 · passend zur Klausurliste von der Tafel</p>
+  <span class="prog" id="prog"></span>
+</header>
+<nav><div class="in" id="tabs"></div></nav>
+<main>
+
+<!-- ============ ÜBERBLICK ============ -->
+<section id="ueber">
+  <h2>Was kommt in der Klausur dran?</h2>
+  <div class="box">
+    <p style="margin-top:0">So hat die Lehrkraft die Klausurliste an die Tafel geschrieben. Jeder Punkt führt zu einem Bereich mit Erklärung und Aufgaben:</p>
+    <ul class="klist" id="klist"></ul>
+  </div>
+  <div class="box merke">
+    <h3>So arbeitest du hier</h3>
+    <ol>
+      <li><b>Erst auf Papier rechnen</b> (so wie in der Klausur) und dann das Ergebnis eintragen.</li>
+      <li>„Prüfen“ zeigt dir sofort, was stimmt. Bei Fehlern: Rechnung noch einmal ansehen, nicht gleich die Lösung öffnen.</li>
+      <li>Hängst du fest, hol dir einen <b>Tipp</b> nach dem anderen. Die <b>Lösung</b> ist zum Vergleichen da.</li>
+      <li>Grüne Aufgaben zählen als geschafft. Dein Stand bleibt in diesem Browser gespeichert.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Der rote Faden in einem Satz</h3>
+    <p style="margin:0">Gegeben ist, <b>wie schnell sich etwas ändert</b> (Änderungsrate $f$). Gesucht ist, <b>wie viel</b> da ist (Bestand $B$). Das Verbindungsstück ist das Integral: Bestandsänderung = orientierter Flächeninhalt unter dem Graphen von $f$.</p>
+  </div>
+</section>
+
+<!-- ============ BESTAND ============ -->
+<section id="bestand">
+  <h2>Bestände rekonstruieren und Bestandsgraph skizzieren</h2>
+  <div class="box merke">
+    <h3>Merke</h3>
+    <ul>
+      <li>$f(t)$ = <b>Änderungsrate</b> (z. B. Liter pro Minute), $B(t)$ = <b>Bestand</b> (Liter).</li>
+      <li>Die Fläche zwischen Graph von $f$ und $t$-Achse ist die <b>Bestandsänderung</b>. Oberhalb der Achse zählt sie <b>positiv</b>, unterhalb <b>negativ</b> (orientierter Flächeninhalt).</li>
+      <li>$B(t) = B(0) + \text{(Fläche von 0 bis } t)$. Den Anfangsbestand nicht vergessen!</li>
+      <li>Flächen: Rechteck $b\cdot h$, Dreieck $\tfrac12\,b\,h$, Trapez $\tfrac12(a+c)\,h$.</li>
+      <li>$f>0$: Bestand steigt. $f<0$: Bestand fällt. $f=0$ mit Vorzeichenwechsel: <b>Extremstelle</b> des Bestands. Hoch-/Tiefpunkt von $f$: <b>Wendestelle</b> des Bestands.</li>
+    </ul>
+  </div>
+  <div class="box demo" id="demo1">
+    <h3>Ausprobieren: Fläche = Bestandsänderung</h3>
+    <div class="row">
+      <label>Funktion <select id="d-fn"></select></label>
+      <label>von $a$ = <b id="d-aval"></b> <input type="range" id="d-a"></label>
+      <label>bis $b$ = <b id="d-bval"></b> <input type="range" id="d-b"></label>
+    </div>
+    <canvas id="d-cv" height="340"></canvas>
+    <div class="leg">Oben: Änderungsrate $f$ (grün = Zunahme, rot = Abnahme). Unten: Bestand $B$ (Anfangsbestand 0) mit den Stellen $a$ und $b$.</div>
+    <div class="res" id="d-res"></div>
+  </div>
+  <div id="t-bestand"></div>
+</section>
+
+<!-- ============ STAMMFUNKTION ============ -->
+<section id="stamm">
+  <h2>Stammfunktion bilden</h2>
+  <div class="box merke">
+    <h3>Merke</h3>
+    <ul>
+      <li>$F$ ist eine Stammfunktion von $f$, wenn $F'(x)=f(x)$ gilt. Aufleiten ist das Umkehren des Ableitens.</li>
+      <li><b>Potenzregel:</b> $f(x)=x^n \;\Rightarrow\; F(x)=\dfrac{x^{n+1}}{n+1}$ (Exponent um 1 erhöhen, durch den neuen Exponenten teilen).</li>
+      <li>Faktoren bleiben stehen, Summen gliedweise: $f(x)=3x^2-4x \Rightarrow F(x)=x^3-2x^2$. Eine Zahl wird zu: $5 \to 5x$.</li>
+      <li>Es gibt unendlich viele Stammfunktionen ($+\,c$), weil eine Konstante beim Ableiten verschwindet. Ein Punkt, durch den $F$ gehen soll, legt $c$ fest.</li>
+      <li><b>Probe:</b> Ableiten! Kommt wieder $f$ heraus? Dann stimmt es.</li>
+    </ul>
+  </div>
+  <div class="small" style="margin:-4px 0 12px">Eintragen wie im Taschenrechner: <code>x^3/3</code>, <code>2x^2</code>, <code>0,5x^4</code> oder <code>1/4 x^3</code>. Die Konstante $c$ lässt du weg, wenn die Aufgabe nichts anderes verlangt (jede passende Stammfunktion wird akzeptiert).</div>
+  <div id="t-stamm"></div>
+</section>
+
+<!-- ============ HAUPTSATZ ============ -->
+<section id="hds">
+  <h2>Hauptsatz der Differential- und Integralrechnung</h2>
+  <div class="box merke">
+    <h3>Merke (HDI)</h3>
+    <p style="margin:0 0 6px">Ist $F$ eine Stammfunktion von $f$, dann gilt
+      $$\int_a^b f(x)\,dx = F(b)-F(a) = \Big[F(x)\Big]_a^b$$</p>
+    <ul>
+      <li>$a$ und $b$ heißen <b>Integrationsgrenzen</b>. Das Integral ist die Bestandsänderung im Intervall $[a;b]$.</li>
+      <li><b>3 Schritte:</b> (1) Stammfunktion bilden, (2) obere und untere Grenze einsetzen, (3) Differenz $F(b)-F(a)$.</li>
+      <li>Das Integral ist ein <b>orientierter</b> Flächeninhalt. Liegt der Graph unter der Achse, wird der Wert negativ. Für den echten Flächeninhalt musst du an den Nullstellen aufteilen.</li>
+    </ul>
+  </div>
+  <div id="t-hds"></div>
+</section>
+
+<!-- ============ SACHAUFGABEN ============ -->
+<section id="sach">
+  <h2>Bestandsfunktion aufstellen und Aufgaben im Sachzusammenhang</h2>
+  <div class="box merke">
+    <h3>Merke: das Schema für Sachaufgaben</h3>
+    <ul>
+      <li><b>Bestandsfunktion:</b> $B(t)=F(t)+\text{Anfangsbestand}$, also Stammfunktion bilden und $B(0)$ passend einstellen.</li>
+      <li><b>Bestand zu einem Zeitpunkt:</b> in $B$ einsetzen.</li>
+      <li><b>Wann ist der Bestand maximal / minimal?</b> $f(t)=0$ lösen (Vorzeichenwechsel prüfen!), dann $B$ dort berechnen und <b>mit den Rändern des Zeitraums vergleichen</b>.</li>
+      <li><b>Wann nimmt der Bestand am stärksten zu?</b> Das ist das Maximum der Änderungsrate $f$: $f'(t)=0$ lösen, Ränder prüfen.</li>
+      <li><b>Wie ändert sich der Bestand zwischen $t_1$ und $t_2$?</b> $\int_{t_1}^{t_2} f(t)\,dt = B(t_2)-B(t_1)$.</li>
+      <li><b>Deuten:</b> Ein Wert von $f$ ist eine <i>Rate</i> (Einheit pro Zeit), ein Wert von $B$ ist ein <i>Bestand</i> (Einheit). Immer mit Einheit antworten.</li>
+    </ul>
+  </div>
+  <div id="t-sach"></div>
+</section>
+
+<!-- ============ STECKBRIEF ============ -->
+<section id="steck">
+  <h2>Steckbriefaufgaben</h2>
+  <div class="box merke">
+    <h3>Merke: die 5 Schritte</h3>
+    <ol>
+      <li><b>Bedingungen</b> aus dem Text aufschreiben (Tabelle unten).</li>
+      <li><b>Allgemeine Funktion</b> ansetzen, z. B. $f(x)=ax^3+bx^2+cx+d$, dazu $f'(x)=3ax^2+2bx+c$ und $f''(x)=6ax+2b$.</li>
+      <li><b>Lineares Gleichungssystem</b>: Bedingungen einsetzen. Pro Unbekannter braucht man eine Gleichung.</li>
+      <li><b>Matrix</b> aufstellen und mit dem Rechner lösen (<code>rref</code>), oder von Hand mit Additionsverfahren.</li>
+      <li><b>Funktionsgleichung</b> $f(x)=\dots$ angeben und, wenn möglich, eine Probe machen.</li>
+    </ol>
+    <div style="overflow-x:auto"><table class="bt">
+      <tr><th>Im Text steht</th><th>Bedingung</th></tr>
+      <tr><td>Graph geht durch $P(a|b)$ · schneidet die $y$-Achse in Höhe $b$ · Nullstelle bei $a$</td><td>$f(a)=b$ · $f(0)=b$ · $f(a)=0$</td></tr>
+      <tr><td>waagerechte Tangente / Extremstelle bei $a$</td><td>$f'(a)=0$</td></tr>
+      <tr><td>Steigung $m$ an der Stelle $a$</td><td>$f'(a)=m$</td></tr>
+      <tr><td>Wendestelle bei $a$</td><td>$f''(a)=0$</td></tr>
+      <tr><td>Sattelpunkt bei $a$</td><td>$f'(a)=0$ <b>und</b> $f''(a)=0$</td></tr>
+      <tr><td>Hoch-/Tiefpunkt $H(a|b)$</td><td>$f(a)=b$ <b>und</b> $f'(a)=0$</td></tr>
+      <tr><td>Wendepunkt $W(a|b)$</td><td>$f(a)=b$ <b>und</b> $f''(a)=0$</td></tr>
+      <tr><td>berührt die $x$-Achse bei $a$</td><td>$f(a)=0$ <b>und</b> $f'(a)=0$</td></tr>
+      <tr><td>punktsymmetrisch zum Ursprung · achsensymmetrisch zur $y$-Achse</td><td>nur ungerade Exponenten ($b=d=0$) · nur gerade Exponenten</td></tr>
+    </table></div>
+  </div>
+  <div class="box tool" id="rref">
+    <h3>Matrix-Löser (wie <code>rref</code> im Rechner)</h3>
+    <p class="small" style="margin-top:0">Eine Zeile pro Gleichung, Zahlen mit Leerzeichen trennen, die letzte Zahl ist die rechte Seite. Brüche wie <code>1/2</code> gehen auch. Beispiel unten: $a+b+c=0,\ 4a+b=0,\ c=3$ (Aufgabe 1).</p>
+    <textarea id="rr-in" spellcheck="false">1 1 1 0
+4 1 0 0
+0 0 1 3</textarea>
+    <div class="btns" style="margin-top:8px"><button class="pri" id="rr-go">Lösen mit Schritten</button></div>
+    <div class="steps" id="rr-out"></div>
+  </div>
+  <div id="t-steck"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+var R = String.raw;
+
+/* ---------- Mathe-Rendering ---------- */
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function mathify(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[],n;
+  while((n=walker.nextNode())){
+    if(n.nodeValue.indexOf('$')>-1){
+      var p=n.parentNode; if(p&&/^(SCRIPT|STYLE|TEXTAREA|CODE|OPTION)$/.test(p.nodeName))continue;
+      nodes.push(n);
+    }
+  }
+  nodes.forEach(function(node){
+    var s=node.nodeValue,re=/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g,last=0,m,frag=document.createDocumentFragment(),any=false;
+    while((m=re.exec(s))){
+      any=true;
+      if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+      var sp=document.createElement('span');
+      try{ sp.innerHTML=katex.renderToString(m[1]||m[2],{displayMode:!!m[1],throwOnError:false}); }catch(e){ sp.textContent=m[0]; }
+      frag.appendChild(sp); last=re.lastIndex;
+    }
+    if(!any)return;
+    if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+}
+function tex(s,disp){try{return katex.renderToString(s,{displayMode:!!disp,throwOnError:false});}catch(e){return esc(s);}}
+
+/* ---------- Eingaben lesen (Taschenrechner-Schreibweise) ---------- */
+function compile(str,v){
+  var s=String(str==null?'':str);
+  if(s.indexOf('=')>-1) s=s.slice(s.lastIndexOf('=')+1);
+  s=s.replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5')
+     .replace(/,/g,'.').replace(/\s+/g,'');
+  if(v&&v!=='x') s=s.split(v).join('x');
+  if(!s||!/^[0-9x+\-*\/().^]+$/.test(s))return null;
+  s=s.replace(/(\d|\))(?=[x(])/g,'$1*').replace(/x(?=[\d(x])/g,'x*');
+  s=s.replace(/(x|\d+(?:\.\d+)?|\([^()]*\))\^(-?\d+(?:\.\d+)?)/g,'Math.pow($1,$2)');
+  if(s.indexOf('^')>-1)return null;
+  try{ var fn=new Function('x','"use strict";return ('+s+');'); fn(1); return fn; }catch(e){ return null; }
+}
+function num(str){ var fn=compile(str,'x'); if(!fn)return NaN; try{var r=fn(0); return typeof r==='number'&&isFinite(r)?r:NaN;}catch(e){return NaN;} }
+
+/* ---------- Fortschritt ---------- */
+var KEY='nh_integrale_v1', prog={};
+try{ prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ prog={}; }
+function saveProg(){ try{localStorage.setItem(KEY,JSON.stringify(prog));}catch(e){} }
+
+/* ---------- Zeichnen ---------- */
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function setupCanvas(cv){
+  var dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=parseInt(cv.getAttribute('height'),10);
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); return {c:c,w:w,h:h};
+}
+function niceStep(range){ var raw=range/6, p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p; return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p; }
+/* zeichnet Panel: fn, xmin..xmax, Fläche optional zwischen a und b */
+function panel(c,box,fn,xr,opt){
+  opt=opt||{};
+  var N=240, xs=[],ys=[],i,x,lo=Infinity,hi=-Infinity;
+  for(i=0;i<=N;i++){ x=xr[0]+(xr[1]-xr[0])*i/N; xs.push(x); var y=fn(x); ys.push(y); if(y<lo)lo=y; if(y>hi)hi=y; }
+  lo=Math.min(lo,0); hi=Math.max(hi,0); var pad=(hi-lo)*0.12||1; lo-=pad; hi+=pad;
+  var X=function(v){return box.x+(v-xr[0])/(xr[1]-xr[0])*box.w;}, Y=function(v){return box.y+box.h-(v-lo)/(hi-lo)*box.h;};
+  var line=css('--line'), mut=css('--mut'), ink=css('--ink');
+  c.save(); c.beginPath(); c.rect(box.x,box.y,box.w,box.h); c.clip();
+  // Raster
+  c.strokeStyle=line; c.lineWidth=1; c.fillStyle=mut; c.font='11px system-ui';
+  var sx=niceStep(xr[1]-xr[0]), sy=niceStep(hi-lo);
+  for(x=Math.ceil(xr[0]/sx)*sx;x<=xr[1]+1e-9;x+=sx){ c.beginPath(); c.moveTo(X(x),box.y); c.lineTo(X(x),box.y+box.h); c.stroke(); }
+  for(var yy=Math.ceil(lo/sy)*sy;yy<=hi+1e-9;yy+=sy){ c.beginPath(); c.moveTo(box.x,Y(yy)); c.lineTo(box.x+box.w,Y(yy)); c.stroke(); }
+  // Fläche
+  if(opt.fill){
+    var a=opt.fill[0], b=opt.fill[1]; if(a>b){var t=a;a=b;b=t;}
+    for(i=0;i<N;i++){
+      var x0=xs[i],x1=xs[i+1]; if(x1<a||x0>b)continue;
+      var xa=Math.max(x0,a), xb=Math.min(x1,b), ya=fn(xa), yb=fn(xb), pos=(ya+yb)/2>=0;
+      c.fillStyle=pos?'rgba(46,139,87,.38)':'rgba(192,57,43,.38)';
+      c.beginPath(); c.moveTo(X(xa),Y(0)); c.lineTo(X(xa),Y(ya)); c.lineTo(X(xb),Y(yb)); c.lineTo(X(xb),Y(0)); c.closePath(); c.fill();
+    }
+  }
+  // Achsen
+  c.strokeStyle=ink; c.lineWidth=1.3;
+  c.beginPath(); c.moveTo(box.x,Y(0)); c.lineTo(box.x+box.w,Y(0)); c.stroke();
+  if(xr[0]<=0&&xr[1]>=0){ c.beginPath(); c.moveTo(X(0),box.y); c.lineTo(X(0),box.y+box.h); c.stroke(); }
+  // Kurve
+  c.strokeStyle=opt.color||css('--acc'); c.lineWidth=2.4; c.beginPath();
+  for(i=0;i<=N;i++){ if(i)c.lineTo(X(xs[i]),Y(ys[i])); else c.moveTo(X(xs[i]),Y(ys[i])); } c.stroke();
+  // senkrechte Marken
+  (opt.marks||[]).forEach(function(m){
+    c.strokeStyle=ink; c.setLineDash([5,4]); c.lineWidth=1.2; c.beginPath(); c.moveTo(X(m.x),box.y); c.lineTo(X(m.x),box.y+box.h); c.stroke(); c.setLineDash([]);
+    var yv=fn(m.x); c.fillStyle=ink; c.beginPath(); c.arc(X(m.x),Y(yv),4,0,7); c.fill();
+    if(m.label){ c.fillStyle=ink; c.font='12px system-ui'; c.fillText(m.label,Math.min(X(m.x)+5,box.x+box.w-60),box.y+13); }
+  });
+  c.restore();
+  // Zahlen an den Achsen
+  c.fillStyle=mut; c.font='11px system-ui'; c.textAlign='center';
+  for(x=Math.ceil(xr[0]/sx)*sx;x<=xr[1]+1e-9;x+=sx){ c.fillText(String(Math.round(x*100)/100),X(x),box.y+box.h+13); }
+  c.textAlign='right';
+  for(yy=Math.ceil(lo/sy)*sy;yy<=hi+1e-9;yy+=sy){ c.fillText(String(Math.round(yy*100)/100),box.x-4,Y(yy)+4); }
+  c.textAlign='left';
+  c.strokeStyle=line; c.lineWidth=1; c.strokeRect(box.x,box.y,box.w,box.h);
+  if(opt.title){ c.fillStyle=ink; c.font='bold 12px system-ui'; c.fillText(opt.title,box.x+6,box.y-5); }
+}
+/* Zwei-Panel-Bild: oben Rate, unten Bestand (optional) */
+function drawRateStock(cv,rate,xr,stockFn,opts){
+  opts=opts||{}; var s=setupCanvas(cv), c=s.c, left=44,right=12;
+  c.clearRect(0,0,s.w,s.h);
+  if(stockFn){
+    var h1=(s.h-62)*0.5, h2=(s.h-62)*0.5;
+    panel(c,{x:left,y:20,w:s.w-left-right,h:h1},rate,xr,{title:opts.t1||'Änderungsrate f',fill:opts.fill,marks:opts.marks,color:css('--acc')});
+    panel(c,{x:left,y:20+h1+30,w:s.w-left-right,h:h2},stockFn,xr,{title:opts.t2||'Bestand B',marks:opts.marks,color:css('--neg')});
+  } else {
+    panel(c,{x:left,y:20,w:s.w-left-right,h:s.h-46},rate,xr,{title:opts.t1||'Änderungsrate f',fill:opts.fill,marks:opts.marks});
+  }
+}
+function cumulative(rate,x0,B0){
+  return function(x){ var n=Math.max(1,Math.ceil((x-x0)/0.02)), h=(x-x0)/n, s=0; for(var i=0;i<n;i++){ s+=(rate(x0+i*h)+rate(x0+(i+1)*h))/2*h; } return B0+s; };
+}
+
+/* ---------- Demo ---------- */
+var DEMOS=[
+  {n:'f(x) = −2x + 10',f:function(x){return -2*x+10;},F:function(x){return -x*x+10*x;},xr:[0,10],Fs:R`-x^2+10x`},
+  {n:'f(x) = x² − 4x',f:function(x){return x*x-4*x;},F:function(x){return x*x*x/3-2*x*x;},xr:[0,6],Fs:R`\tfrac13x^3-2x^2`},
+  {n:'f(x) = −x² + 9x − 14',f:function(x){return -x*x+9*x-14;},F:function(x){return -x*x*x/3+4.5*x*x-14*x;},xr:[0,9],Fs:R`-\tfrac13x^3+\tfrac92x^2-14x`}
+];
+function initDemo(){
+  var sel=document.getElementById('d-fn'), A=document.getElementById('d-a'), B=document.getElementById('d-b'),
+      av=document.getElementById('d-aval'), bv=document.getElementById('d-bval'), cv=document.getElementById('d-cv'), res=document.getElementById('d-res');
+  DEMOS.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.n;sel.appendChild(o);});
+  function setRange(){
+    var d=DEMOS[sel.value]; [A,B].forEach(function(r){r.min=d.xr[0];r.max=d.xr[1];r.step=0.1;});
+    A.value=d.xr[0]+(d.xr[1]-d.xr[0])*0.2; B.value=d.xr[0]+(d.xr[1]-d.xr[0])*0.7; draw();
+  }
+  function r2(v){return (Math.round(v*100)/100).toString().replace('.',',');}
+  function draw(){
+    var d=DEMOS[sel.value], a=parseFloat(A.value), b=parseFloat(B.value); if(a>b){var t=a;a=b;b=t;}
+    av.textContent=r2(a); bv.textContent=r2(b);
+    var stock=function(x){return d.F(x)-d.F(d.xr[0]);};
+    drawRateStock(cv,d.f,d.xr,stock,{fill:[a,b],marks:[{x:a,label:'a'},{x:b,label:'b'}],t1:'Änderungsrate f (Fläche zwischen a und b)',t2:'Bestand B (Anfangsbestand 0)'});
+    var val=d.F(b)-d.F(a);
+    res.innerHTML=tex(R`\int_{${r2(a).replace(',','{,}')}}^{${r2(b).replace(',','{,}')}} f(x)\,dx = F(b)-F(a) = ${r2(d.F(b)).replace(',','{,}')} - (${r2(d.F(a)).replace(',','{,}')}) = ${r2(val).replace(',','{,}')}`,false)+
+      '<div class="small" style="margin-top:4px">Mit Stammfunktion '+tex('F(x)='+d.Fs)+'. Der Bestand ist von $a$ bis $b$ um <b>'+r2(val)+'</b> '+(val>=0?'gestiegen':'gefallen')+'.</div>';
+    mathify(res);
+  }
+  sel.addEventListener('change',setRange); A.addEventListener('input',draw); B.addEventListener('input',draw);
+  window.addEventListener('resize',draw); setRange();
+  window.__demoRedraw=draw;
+}
+
+/* ---------- Aufgaben ---------- */
+var T={bestand:[],stamm:[],hds:[],sach:[],steck:[]};
+
+/* A1: Tank mit Rate als Linienzug */
+var rateA1=function(t){ if(t<=10)return 4; if(t<=20)return 4-0.8*(t-10); return -4; };
+T.bestand.push({id:'A1',title:'Aufgabe 1 · Tank',
+  text:R`In einem Tank sind zu Beginn $20\ \text{l}$ Flüssigkeit. Der Graph zeigt die Änderungsrate $f(t)$ (Zu- bzw. Abfluss) in Liter pro Minute, $t$ in Minuten:
+    von $0$ bis $10$ konstant $4$, von $10$ bis $20$ gerade fallend bis $-4$, von $20$ bis $30$ konstant $-4$.`,
+  fig:{rate:rateA1,xr:[0,30],B0:20,t1:'Zu-/Abfluss f(t) in l/min'},
+  inputs:[
+    {k:'a',label:R`Bestand $B(10)$ in l`,type:'num',ans:60,ref:'60'},
+    {k:'b',label:R`Bestand $B(15)$ in l`,type:'num',ans:70,ref:'70'},
+    {k:'c',label:R`Bestand $B(20)$ in l`,type:'num',ans:60,ref:'60'},
+    {k:'d',label:R`Bestand $B(30)$ in l`,type:'num',ans:20,ref:'20'},
+    {k:'e',label:R`Zeitpunkt $t$ mit größtem Bestand`,type:'num',ans:15,ref:'15'},
+    {k:'f',label:R`größter Bestand in l`,type:'num',ans:70,ref:'70'}],
+  tipps:[R`Jedes Stück des Graphen ist eine einfache Form: Rechteck, Dreieck. Rechne die Fläche je Stück aus.`,
+         R`Beginne mit $B(0)=20$. Von $0$ bis $10$ ist es ein Rechteck: $4\cdot10=40$. Danach rechnest du immer vom letzten Bestand weiter.`,
+         R`Der Bestand ist am größten, wenn die Rate von positiv auf negativ wechselt (Nullstelle von $f$ bei $t=15$).`],
+  sol:R`<ul><li>$0$ bis $10$: Rechteck $4\cdot10=40$ → $B(10)=20+40=60$.</li>
+    <li>$10$ bis $15$: Dreieck $\tfrac12\cdot5\cdot4=10$ → $B(15)=70$.</li>
+    <li>$15$ bis $20$: Dreieck <b>unter</b> der Achse $-\tfrac12\cdot5\cdot4=-10$ → $B(20)=60$.</li>
+    <li>$20$ bis $30$: Rechteck $-4\cdot10=-40$ → $B(30)=20$.</li>
+    <li>Bei $t=15$ wechselt $f$ von $+$ nach $-$: Hochpunkt des Bestandsgraphen, $B(15)=70\ \text{l}$.</li></ul>
+    <p>Der Bestandsgraph (unten im Bild): bis $10$ eine Gerade (Rate konstant), dann eine nach unten geöffnete Kurve mit Hochpunkt bei $15$, ab $20$ wieder eine Gerade, jetzt fallend.</p>`});
+
+/* A2: orientierte Flächen */
+T.bestand.push({id:'A2',title:'Aufgabe 2 · Bestandsänderung berechnen',
+  text:R`Gegeben ist $f(x)=-2x+10$ (Nullstelle bei $x=5$). Bestimme die Bestandsänderung, also den orientierten Flächeninhalt, in den Intervallen. Eine Stammfunktion ist $F(x)=-x^2+10x$.`,
+  inputs:[
+    {k:'a',label:R`$[0;3]$`,type:'num',ans:21,ref:'21'},
+    {k:'b',label:R`$[3;5]$`,type:'num',ans:4,ref:'4'},
+    {k:'c',label:R`$[4;7]$`,type:'num',ans:-3,ref:'-3'},
+    {k:'d',label:R`$[6;10]$`,type:'num',ans:-24,ref:'-24'}],
+  tipps:[R`Bestandsänderung in $[a;b]$ = $F(b)-F(a)$. Rechne beide Werte einzeln aus.`,
+         R`$[4;7]$ geht über die Nullstelle $x=5$: ein Stück oberhalb (positiv), ein Stück unterhalb (negativ). Die Differenz $F(7)-F(4)$ berücksichtigt das automatisch.`],
+  sol:R`<table><tr><th>Intervall</th><th>$F(a)$</th><th>$F(b)$</th><th>$F(b)-F(a)$</th></tr>
+    <tr><td>$[0;3]$</td><td>$0$</td><td>$21$</td><td>$21$</td></tr>
+    <tr><td>$[3;5]$</td><td>$21$</td><td>$25$</td><td>$4$</td></tr>
+    <tr><td>$[4;7]$</td><td>$24$</td><td>$21$</td><td>$-3$</td></tr>
+    <tr><td>$[6;10]$</td><td>$24$</td><td>$0$</td><td>$-24$</td></tr></table>
+    <p>Im letzten Intervall liegt der Graph ganz unter der Achse, der Bestand <b>nimmt ab</b>: Vorzeichen minus. Bei $[4;7]$ gleichen sich ein positives Stück ($+0{,}25\ldots$ bis $x=5$) und ein größeres negatives Stück teilweise aus.</p>`});
+// kleine Korrektur der Lösung oben: genaue Teilwerte: [4;5]: F(5)-F(4)=25-24=1; [5;7]: F(7)-F(5)=21-25=-4  → 1-4=-3
+T.bestand[1].sol=T.bestand[1].sol.replace(R`ein positives Stück ($+0{,}25\ldots$ bis $x=5$) und ein größeres negatives Stück teilweise aus`,R`das positive Stück bis $x=5$ ($F(5)-F(4)=1$) und das größere negative Stück danach ($F(7)-F(5)=-4$) zusammen $-3$`);
+
+/* A3: Bestandsgraph skizzieren (Zuordnung) */
+var BG=['Bestand steigt, immer schneller','Bestand steigt, immer langsamer','Bestand fällt gleichmäßig','Hochpunkt des Bestands','Tiefpunkt des Bestands','Wendepunkt des Bestands (stärkster Anstieg)'];
+T.bestand.push({id:'A3',title:'Aufgabe 3 · Bestandsgraph skizzieren (Zuordnung)',
+  text:R`Was folgt aus dem Verhalten der Änderungsrate $f$ für den <b>Bestandsgraphen</b>? Wähle jeweils die passende Aussage.`,
+  inputs:[
+    {k:'a',label:R`$f(t)>0$ und $f$ ist fallend`,type:'mc',opts:BG,ans:BG[1]},
+    {k:'b',label:R`$f$ hat eine Nullstelle, dort Vorzeichenwechsel von $+$ nach $-$`,type:'mc',opts:BG,ans:BG[3]},
+    {k:'c',label:R`$f$ hat einen Hochpunkt (und ist dort positiv)`,type:'mc',opts:BG,ans:BG[5]},
+    {k:'d',label:R`$f(t)=-3$ (konstant)`,type:'mc',opts:BG,ans:BG[2]},
+    {k:'e',label:R`$f$ hat eine Nullstelle, dort Vorzeichenwechsel von $-$ nach $+$`,type:'mc',opts:BG,ans:BG[4]}],
+  tipps:[R`Der Wert von $f$ ist die <b>Steigung</b> des Bestandsgraphen. $f>0$: Bestand steigt. $f<0$: Bestand fällt.`,
+         R`Ob der Bestand „immer schneller“ oder „immer langsamer“ steigt, sagt dir, ob $f$ selbst größer oder kleiner wird.`],
+  sol:R`<ul><li>$f>0$, fallend: Steigung des Bestands positiv, aber immer kleiner → <b>steigt, immer langsamer</b>.</li>
+    <li>$f$ von $+$ nach $-$: Bestand steigt, dann fällt → <b>Hochpunkt</b>.</li>
+    <li>Hochpunkt von $f$ = größte Steigung des Bestands → <b>Wendepunkt</b> des Bestandsgraphen.</li>
+    <li>$f=-3$ konstant: gleichbleibend negative Steigung → <b>fällt gleichmäßig</b> (Gerade).</li>
+    <li>$f$ von $-$ nach $+$: Bestand fällt, dann steigt → <b>Tiefpunkt</b>.</li></ul>`});
+
+/* B: Stammfunktion */
+function st(id,title,text,f,ref,tipps,sol,cond){
+  return {id:id,title:title,text:text,inputs:[{k:'F',label:R`$F(x)=$`,type:'expr',deriv:f,cond:cond||[],ref:ref}],tipps:tipps,sol:sol};
+}
+T.stamm.push(st('B1','Aufgabe 1',R`Bilde eine Stammfunktion von $f(x)=x^3$.`,function(x){return x*x*x;},'x^4/4',
+  [R`Potenzregel: Exponent um 1 erhöhen, durch den neuen Exponenten teilen.`],
+  R`$F(x)=\dfrac{x^4}{4}$. Probe: $F'(x)=\dfrac{4x^3}{4}=x^3$ ✓`));
+T.stamm.push(st('B2','Aufgabe 2',R`Bilde eine Stammfunktion von $f(x)=6x^2-4x+3$.`,function(x){return 6*x*x-4*x+3;},'2x^3-2x^2+3x',
+  [R`Jeden Summanden einzeln aufleiten. Der Faktor bleibt vor dem Term stehen.`,R`$3$ ist $3x^0$ → aufgeleitet $3x$.`],
+  R`$6x^2\to 6\cdot\frac{x^3}{3}=2x^3$, $\;-4x\to -4\cdot\frac{x^2}{2}=-2x^2$, $\;3\to 3x$.<br>$F(x)=2x^3-2x^2+3x$. Probe: $F'(x)=6x^2-4x+3$ ✓`));
+T.stamm.push(st('B3','Aufgabe 3',R`Bilde eine Stammfunktion von $f(x)=0{,}5x^4-3x^2+7$.`,function(x){return 0.5*Math.pow(x,4)-3*x*x+7;},'0,1x^5-x^3+7x',
+  [R`Bei $0{,}5x^4$: $0{,}5\cdot\dfrac{x^5}{5}=0{,}1x^5$.`],
+  R`$F(x)=\dfrac{0{,}5}{5}x^5-\dfrac{3}{3}x^3+7x=0{,}1x^5-x^3+7x$. Probe: $F'(x)=0{,}5x^4-3x^2+7$ ✓`));
+T.stamm.push(st('B4','Aufgabe 4 · erst umformen',R`Bilde eine Stammfunktion von $f(x)=(x-1)(x+3)$.`,function(x){return (x-1)*(x+3);},'x^3/3+x^2-3x',
+  [R`Es gibt keine einfache Regel für Produkte. Multipliziere zuerst aus: $(x-1)(x+3)=x^2+2x-3$.`],
+  R`$f(x)=x^2+2x-3$ → $F(x)=\dfrac{x^3}{3}+x^2-3x$. Probe: $F'(x)=x^2+2x-3$ ✓`));
+T.stamm.push(st('B5','Aufgabe 5 · Stammfunktion durch einen Punkt',R`Bestimme die Stammfunktion von $f(x)=3x^2-2x$, deren Graph durch den Punkt $P(1\,|\,3)$ geht.`,function(x){return 3*x*x-2*x;},'x^3-x^2+3',
+  [R`Zuerst $F(x)=x^3-x^2+c$. Dann $x=1$ einsetzen und $F(1)=3$ verlangen.`],
+  R`$F(x)=x^3-x^2+c$. Bedingung: $F(1)=1-1+c=3$ → $c=3$.<br>$F(x)=x^3-x^2+3$.`,[[1,3]]));
+
+/* H: Hauptsatz */
+function hi(id,title,text,ans,ref,tipps,sol,extra){
+  var inputs=[{k:'v',label:R`Wert des Integrals`,type:'num',ans:ans,ref:ref,tol:0.02}]; if(extra)inputs=inputs.concat(extra);
+  return {id:id,title:title,text:text,inputs:inputs,tipps:tipps,sol:sol};
+}
+T.hds.push(hi('H1','Aufgabe 1',R`Berechne $\displaystyle\int_0^3 (2x+1)\,dx$.`,12,'12',
+  [R`Stammfunktion: $F(x)=x^2+x$. Dann $F(3)-F(0)$.`],R`$F(x)=x^2+x$, $\;F(3)-F(0)=(9+3)-0=12$.`));
+T.hds.push(hi('H2','Aufgabe 2',R`Berechne $\displaystyle\int_1^4 3x^2\,dx$.`,63,'63',
+  [R`$3x^2$ wird zu $x^3$ (der Faktor $3$ kürzt sich mit dem $\frac13$).`],R`$F(x)=x^3$, $\;F(4)-F(1)=64-1=63$.`));
+T.hds.push(hi('H3','Aufgabe 3 · negative Grenze',R`Berechne $\displaystyle\int_{-1}^{2} (x^2-2x+3)\,dx$.`,9,'9',
+  [R`$F(x)=\frac{x^3}{3}-x^2+3x$. Beim Einsetzen von $-1$ auf Klammern und Vorzeichen achten.`],
+  R`$F(2)=\frac83-4+6=\frac{14}{3}$, $\;F(-1)=-\frac13-1-3=-\frac{13}{3}$.<br>$F(2)-F(-1)=\frac{14}{3}+\frac{13}{3}=\frac{27}{3}=9$.`));
+T.hds.push(hi('H4','Aufgabe 4',R`Berechne $\displaystyle\int_0^6 (-x^2+6x)\,dx$.`,36,'36',
+  [R`$F(x)=-\frac{x^3}{3}+3x^2$.`],R`$F(6)=-72+108=36$, $\;F(0)=0$ → Integral $=36$.`));
+T.hds.push(hi('H5','Aufgabe 5 · Graph unter der Achse',R`Gegeben ist $f(x)=x^2-4x=x(x-4)$. Berechne $\displaystyle\int_0^4 (x^2-4x)\,dx$. Gib auch den <b>Flächeninhalt</b> an, den der Graph auf $[0;4]$ mit der $x$-Achse einschließt.`,-32/3,'-32/3',
+  [R`$F(x)=\frac{x^3}{3}-2x^2$. Beim Einsetzen kommt ein Bruch heraus, das ist in Ordnung (z. B. <code>-32/3</code> eintragen).`,
+   R`Zwischen $0$ und $4$ ist $x(x-4)\le0$: der Graph liegt komplett unter der Achse. Der Flächeninhalt ist der Betrag.`],
+  R`$F(4)-F(0)=\frac{64}{3}-32=-\frac{32}{3}\approx-10{,}67$. Der Graph liegt unter der Achse, deshalb ist das Integral negativ. Der Flächeninhalt ist $\frac{32}{3}\approx10{,}67$ (ohne Vorzeichen).`,
+  [{k:'A',label:R`Flächeninhalt (ohne Vorzeichen)`,type:'num',ans:32/3,ref:'32/3',tol:0.02}]));
+T.hds.push(hi('H6','Aufgabe 6 · Falle: Vorzeichenwechsel',R`Berechne $\displaystyle\int_{-2}^{2} x^3\,dx$. Der Graph von $f(x)=x^3$ schließt mit der Achse aber ein Flächenstück ein. Wie groß ist der <b>gesamte Flächeninhalt</b> zwischen Graph und $x$-Achse auf $[-2;2]$?`,0,'0',
+  [R`$F(x)=\frac{x^4}{4}$. Setze $2$ und $-2$ ein.`,R`Das Integral ist $0$, weil sich das positive Stück rechts und das negative Stück links aufheben. Für den Flächeninhalt rechnest du beide Stücke einzeln und addierst die Beträge.`],
+  R`$F(2)-F(-2)=4-4=0$: die Flächen links (negativ) und rechts (positiv) gleichen sich aus.<br>Echter Flächeninhalt: $2\cdot\int_0^2 x^3\,dx=2\cdot\frac{2^4}{4}=2\cdot4=8$.`,
+  [{k:'A',label:R`gesamter Flächeninhalt`,type:'num',ans:8,ref:'8',tol:0.02}]));
+T.hds.push(hi('H7','Aufgabe 7 · obere Grenze gesucht',R`Für welches $b>0$ gilt $\displaystyle\int_0^b 2x\,dx=25$?`,5,'5',
+  [R`Stammfunktion $F(x)=x^2$. Dann entsteht die Gleichung $b^2-0=25$.`],R`$\int_0^b 2x\,dx=b^2=25$ → $b=5$ (negative Lösung entfällt wegen $b>0$).`));
+T.hds[T.hds.length-1].inputs[0].label=R`$b=$`;
+
+/* D: Sachaufgaben */
+function Bfun1(t){return -t*t*t/6+1.5*t*t+40;}
+T.sach.push({id:'D1',title:'Aufgabe 1 · Zulauf in einen Behälter',
+  text:R`In einen Behälter, der anfangs $40\ \text{l}$ enthält, fließt Wasser. Die Zuflussrate ist $f(t)=-0{,}5t^2+3t$ ($t$ in Minuten, $0\le t\le6$, $f(t)$ in Litern pro Minute).`,
+  inputs:[
+    {k:'B',label:R`Bestandsfunktion $B(t)=$`,type:'expr',v:'t',deriv:function(t){return -0.5*t*t+3*t;},cond:[[0,40]],ref:'-t^3/6+1,5t^2+40'},
+    {k:'a',label:R`Wassermenge nach $4$ min in l`,type:'num',ans:160/3,ref:'160/3',tol:0.02},
+    {k:'b',label:R`Zeitpunkt der größten Zuflussrate (min)`,type:'num',ans:3,ref:'3'},
+    {k:'c',label:R`diese größte Zuflussrate in l/min`,type:'num',ans:4.5,ref:'4,5'},
+    {k:'d',label:R`Wassermenge nach $6$ min in l`,type:'num',ans:58,ref:'58'}],
+  tipps:[R`$B(t)=\int f(t)\,dt$ plus Anfangsbestand. Erst aufleiten, dann prüfen: $B(0)=40$?`,
+         R`„Größte Zuflussrate“ heißt: Maximum von $f$. Also $f'(t)=0$ (und die Ränder $t=0$, $t=6$ ansehen).`],
+  sol:R`<p>$B(t)=-\frac{0{,}5}{3}t^3+\frac32t^2+c=-\frac16t^3+1{,}5t^2+c$ mit $B(0)=40$ → $c=40$.</p>
+    <p>$B(t)=-\frac16t^3+1{,}5t^2+40$. Nach $4$ min: $B(4)=-\frac{64}{6}+24+40=\frac{160}{3}\approx53{,}33\ \text{l}$.</p>
+    <p>Größte Zuflussrate: $f'(t)=-t+3=0$ → $t=3$, $f(3)=-4{,}5+9=4{,}5\ \text{l/min}$ (Ränder: $f(0)=0$, $f(6)=0$, kleiner).</p>
+    <p>Nach $6$ min: $B(6)=-36+54+40=58\ \text{l}$. Da $f\ge0$ auf $[0;6]$, steigt der Bestand die ganze Zeit.</p>`});
+
+T.sach.push({id:'D2',title:'Aufgabe 2 · Freibad (Klausurstil)',
+  text:R`Die Änderungsrate der Besucherzahl eines Freibads wird durch $f(t)=-t^2+9t-14$ beschrieben ($t$ in Stunden nach Öffnung, $0\le t\le9$, $f(t)$ in Besuchern pro Stunde). Zur Öffnung sind $50$ Besucher im Bad.`,
+  inputs:[
+    {k:'a',label:R`$f(0)$ berechnen (Zahl, mit Vorzeichen)`,type:'num',ans:-14,ref:'-14'},
+    {k:'B',label:R`Bestandsfunktion $B(t)=$`,type:'expr',v:'t',deriv:function(t){return -t*t+9*t-14;},cond:[[0,50]],ref:'-t^3/3+4,5t^2-14t+50'},
+    {k:'c1',label:R`Zeitpunkt der <b>kleinsten</b> Besucherzahl (h)`,type:'num',ans:2,ref:'2'},
+    {k:'c2',label:R`kleinste Besucherzahl`,type:'num',ans:112/3,ref:'112/3',tol:0.02},
+    {k:'d1',label:R`Zeitpunkt der <b>größten</b> Besucherzahl (h)`,type:'num',ans:7,ref:'7'},
+    {k:'d2',label:R`größte Besucherzahl`,type:'num',ans:349/6,ref:'349/6',tol:0.02},
+    {k:'e1',label:R`Zeitpunkt der <b>stärksten Zunahme</b> (h)`,type:'num',ans:4.5,ref:'4,5'},
+    {k:'e2',label:R`Zunahme zu diesem Zeitpunkt (Besucher pro h)`,type:'num',ans:6.25,ref:'6,25'},
+    {k:'f',label:R`Änderung der Besucherzahl zwischen $t=2$ und $t=7$`,type:'num',ans:125/6,ref:'125/6',tol:0.02}],
+  tipps:[R`a) $f(0)=-14$ bedeutet: zu Beginn nimmt die Besucherzahl um $14$ Besucher pro Stunde <b>ab</b> (Rate, nicht Bestand).`,
+         R`c, d) $f(t)=0$: $-t^2+9t-14=-(t-2)(t-7)$, also $t=2$ und $t=7$. Bei $t=2$ wechselt $f$ von $-$ nach $+$ (Tiefpunkt von $B$), bei $t=7$ von $+$ nach $-$ (Hochpunkt).`,
+         R`Vergleiche die Extremwerte mit den Rändern: $B(0)=50$ und $B(9)=45{,}5$.`,
+         R`e) Stärkste Zunahme = Maximum von $f$: $f'(t)=-2t+9=0$.`,
+         R`f) $\int_2^7 f(t)\,dt=B(7)-B(2)$.`],
+  sol:R`<p><b>a)</b> $f(0)=-14$: Zu Beginn nimmt die Besucherzahl um $14$ Besucher pro Stunde ab.</p>
+    <p><b>b)</b> $B(t)=-\frac13t^3+\frac92t^2-14t+50$ (Probe: $B(0)=50$ ✓, $B'(t)=f(t)$ ✓).</p>
+    <p><b>c, d)</b> $f(t)=0$ ⇒ $t=2$ oder $t=7$. $B(2)=\frac{112}{3}\approx37{,}33$ (Tiefpunkt), $B(7)=\frac{349}{6}\approx58{,}17$ (Hochpunkt). Ränder: $B(0)=50$, $B(9)=45{,}5$. Also: Minimum bei $t=2$ mit $\approx37$ Besuchern, Maximum bei $t=7$ mit $\approx58$ Besuchern.</p>
+    <p><b>e)</b> $f'(t)=-2t+9=0$ ⇒ $t=4{,}5$, $f(4{,}5)=6{,}25$. Ränder: $f(0)=f(9)=-14$ ⇒ stärkste Zunahme nach $4{,}5$ h mit $6{,}25$ Besuchern pro Stunde.</p>
+    <p><b>f)</b> $B(7)-B(2)=\frac{349}{6}-\frac{112}{3}=\frac{125}{6}\approx20{,}83$: In diesem Zeitraum kommen etwa $21$ Besucher mehr hinzu als gehen.</p>`});
+
+/* E: Steckbrief */
+var CSEL=['f(0) = 5','f(5) = 0','f\'(2) = 0','f\'\'(2) = 0','f(1) = 3 und f\'\'(1) = 0','f(1) = 3 und f\'(1) = 0','f\'(−1) = 4','f(−1) = 4','f(3) = 0 und f\'(3) = 0','f(0) = 0, f\'(0) = 0 und f\'\'(0) = 0','f(3) = 0'];
+T.steck.push({id:'E0',title:'Aufgabe 0 · Bausteine in Bedingungen übersetzen',
+  text:R`Ordne jedem Satz aus einer Steckbriefaufgabe die passende(n) Bedingung(en) zu.`,
+  inputs:[
+    {k:'a',label:'Der Graph schneidet die y-Achse in Höhe 5.',type:'mc',opts:CSEL,ans:CSEL[0]},
+    {k:'b',label:'Der Graph hat bei x = 2 eine waagerechte Tangente.',type:'mc',opts:CSEL,ans:CSEL[2]},
+    {k:'c',label:'Der Graph hat im Punkt W(1|3) einen Wendepunkt.',type:'mc',opts:CSEL,ans:CSEL[4]},
+    {k:'d',label:'An der Stelle x = −1 hat der Graph die Steigung 4.',type:'mc',opts:CSEL,ans:CSEL[6]},
+    {k:'e',label:'Der Graph berührt die x-Achse bei x = 3.',type:'mc',opts:CSEL,ans:CSEL[8]},
+    {k:'f',label:'Der Graph hat im Ursprung einen Sattelpunkt.',type:'mc',opts:CSEL,ans:CSEL[9]}],
+  tipps:[R`Schau in die Tabelle oben. Steigung = erste Ableitung $f'$, Krümmung/Wendestelle = zweite Ableitung $f''$.`],
+  sol:R`Berühren heißt: auf der Achse <b>und</b> waagerechte Tangente ($f$ und $f'$). Sattelpunkt: $f'=0$ und $f''=0$ (und der Punkt liegt bei $(0|0)$, also auch $f(0)=0$). Wendepunkt $W(1|3)$: Punkt <b>und</b> $f''(1)=0$.`});
+
+T.steck.push({id:'G1',title:'Aufgabe 1 · Additionsverfahren (ohne Hilfsmittel)',
+  text:R`Löse ohne Rechner mit dem Additionsverfahren: $\;\text{I: } 2a+b=7\;$ und $\;\text{II: } 3a-b=3$.`,
+  inputs:[{k:'a',label:'a =',type:'num',ans:2,ref:'2'},{k:'b',label:'b =',type:'num',ans:3,ref:'3'}],
+  tipps:[R`Addiere I und II. Dann fällt $b$ weg: $5a=10$.`],
+  sol:R`I + II: $5a=10$ → $a=2$. In I: $4+b=7$ → $b=3$. Probe in II: $6-3=3$ ✓`});
+T.steck.push({id:'G2',title:'Aufgabe 2 · Additionsverfahren mit Vorbereitung',
+  text:R`$\text{I: } 3a+2b=13\;$ und $\;\text{II: } a+4b=11$. Multipliziere so, dass beim Addieren/Subtrahieren eine Unbekannte wegfällt.`,
+  inputs:[{k:'a',label:'a =',type:'num',ans:3,ref:'3'},{k:'b',label:'b =',type:'num',ans:2,ref:'2'}],
+  tipps:[R`Rechne I mal $2$: $6a+4b=26$. Subtrahiere II: $5a=15$.`],
+  sol:R`$2\cdot$I: $6a+4b=26$. Minus II: $5a=15$ → $a=3$. In II: $3+4b=11$ → $b=2$. Probe in I: $9+4=13$ ✓`});
+
+function steckTask(id,title,text,deg,coefs,tipps,sol){
+  var names=deg===2?['a','b','c']:['a','b','c','d'];
+  return {id:id,title:title,text:text,inputs:names.map(function(n,i){return {k:n,label:n+' =',type:'num',ans:coefs[i],ref:String(coefs[i]).replace('.',','),tol:0.001};}),tipps:tipps,sol:sol};
+}
+T.steck.push(steckTask('E1','Aufgabe 3 · Funktion 2. Grades',
+  R`Der Graph einer quadratischen Funktion $f$ schneidet die $y$-Achse in Höhe $3$, hat bei $x=2$ eine waagerechte Tangente und geht durch $P(1\,|\,0)$. Bestimme $f(x)=ax^2+bx+c$.`,2,[1,-4,3],
+  [R`Ansatz: $f(x)=ax^2+bx+c$, $f'(x)=2ax+b$.`,R`Bedingungen: $f(0)=3$, $f'(2)=0$, $f(1)=0$.`,R`Aus $f(0)=3$ folgt sofort $c=3$. Das Restsystem hat nur noch $a$ und $b$.`],
+  R`<p>Bedingungen: $f(0)=3$, $f'(2)=0$, $f(1)=0$.<br>
+  LGS: $\;c=3,\quad 4a+b=0,\quad a+b+c=0$. Mit $c=3$: $a+b=-3$ und $4a+b=0$ → Subtraktion: $3a=3$ → $a=1$, $b=-4$.</p>
+  <p>Matrix: $\left(\begin{array}{ccc|c}0&0&1&3\\4&1&0&0\\1&1&1&0\end{array}\right)\to$ rref $\to a=1,\ b=-4,\ c=3$.<br>
+  <b>$f(x)=x^2-4x+3$.</b> Probe: $f(1)=0$ ✓, $f'(2)=0$ ✓.</p>`));
+T.steck.push(steckTask('E2','Aufgabe 4 · Symmetrie nutzen',
+  R`Der Graph einer Funktion 3. Grades ist punktsymmetrisch zum Ursprung und hat im Punkt $T(2\,|\,{-16})$ einen Tiefpunkt. Bestimme $f(x)=ax^3+bx^2+cx+d$.`,3,[1,0,-12,0],
+  [R`Punktsymmetrisch zum Ursprung heißt: nur ungerade Exponenten, also $b=0$ und $d=0$.`,R`Dazu kommen $f(2)=-16$ und $f'(2)=0$ (mit $f'(x)=3ax^2+2bx+c$).`],
+  R`<p>Bedingungen: $b=0$, $d=0$, $f(2)=-16$, $f'(2)=0$.<br>
+  LGS: $\;8a+4b+2c+d=-16,\quad 12a+4b+c=0,\quad b=0,\quad d=0$.<br>
+  Mit $b=d=0$: $8a+2c=-16$ und $12a+c=0$ → $c=-12a$ → $8a-24a=-16$ → $a=1$, $c=-12$.</p>
+  <p>Matrix: $\left(\begin{array}{cccc|c}8&4&2&1&-16\\12&4&1&0&0\\0&1&0&0&0\\0&0&0&1&0\end{array}\right)$ ergibt $a=1,\ b=0,\ c=-12,\ d=0$.<br>
+  <b>$f(x)=x^3-12x$.</b></p>`));
+T.steck.push(steckTask('E3','Aufgabe 5 · Hoch- und Tiefpunkt',
+  R`Der Graph einer Funktion 3. Grades hat den Hochpunkt $H(1\,|\,2)$ und den Tiefpunkt $T(3\,|\,0)$. Bestimme $f(x)=ax^3+bx^2+cx+d$. (Brüche wie <code>1/2</code> oder Dezimalzahlen sind erlaubt.)`,3,[0.5,-3,4.5,0],
+  [R`Vier Bedingungen: $f(1)=2$, $f'(1)=0$, $f(3)=0$, $f'(3)=0$.`,R`Stelle das Gleichungssystem in die Matrix und löse mit <code>rref</code> (Matrix-Löser oben).`],
+  R`<p>$f(1)=2$: $a+b+c+d=2$<br>$f'(1)=0$: $3a+2b+c=0$<br>$f(3)=0$: $27a+9b+3c+d=0$<br>$f'(3)=0$: $27a+6b+c=0$</p>
+  <p>Matrix: $\left(\begin{array}{cccc|c}1&1&1&1&2\\3&2&1&0&0\\27&9&3&1&0\\27&6&1&0&0\end{array}\right)$ → rref → $a=\tfrac12,\ b=-3,\ c=\tfrac92,\ d=0$.<br>
+  <b>$f(x)=\tfrac12x^3-3x^2+\tfrac92x$.</b> Probe: $f(1)=0{,}5-3+4{,}5=2$ ✓, $f(3)=13{,}5-27+13{,}5=0$ ✓.</p>`));
+T.steck.push(steckTask('E4','Aufgabe 6 · Textaufgabe: Rampe',
+  R`Das Profil einer Skaterrampe wird durch eine Funktion 3. Grades beschrieben ($x$ in m). Die Rampe beginnt im Punkt $(0\,|\,4)$ und ist dort waagerecht. Sie endet im Punkt $(6\,|\,0)$ und ist auch dort waagerecht (ohne Knick). Bestimme $f$. (Brüche mit <code>/</code> eintragen.)`,3,[1/27,-1/3,0,4],
+  [R`„Waagerecht“ heißt Steigung $0$: $f'(0)=0$ und $f'(6)=0$. Dazu die beiden Punkte: $f(0)=4$ und $f(6)=0$.`,R`$f'(0)=0$ ergibt $c=0$, $f(0)=4$ ergibt $d=4$. Dann bleiben zwei Gleichungen für $a$ und $b$.`],
+  R`<p>Bedingungen: $f(0)=4$, $f'(0)=0$, $f(6)=0$, $f'(6)=0$.<br>
+  LGS: $d=4,\quad c=0,\quad 216a+36b+6c+d=0,\quad 108a+12b+c=0$.<br>
+  Mit $c=0,\ d=4$: $216a+36b=-4$ und $108a+12b=0$ → $b=-9a$ → $216a-324a=-108a=-4$ → $a=\tfrac1{27}$, $b=-\tfrac13$.</p>
+  <p><b>$f(x)=\tfrac1{27}x^3-\tfrac13x^2+4$.</b> Probe: $f(6)=8-12+4=0$ ✓.</p>`));
+
+/* ---------- Aufgaben rendern ---------- */
+var TITLES={bestand:'Bestand',stamm:'Stammfunktion',hds:'Hauptsatz',sach:'Sachaufgaben',steck:'Steckbrief'};
+function checkInput(inp,el){
+  var v=el.value, r={ok:false,msg:''};
+  if(inp.type==='mc'){
+    if(!v){r.msg='Bitte etwas auswählen.';return r;}
+    r.ok=(v===inp.ans); if(!r.ok)r.msg='Das passt noch nicht. Denk an die Steigung des Bestands.'; return r;
+  }
+  if(inp.type==='num'){
+    var n=num(v);
+    if(isNaN(n)){r.msg='Das kann ich nicht lesen. Schreibe z. B. 12, -3,5 oder 32/3.';return r;}
+    var tol=inp.tol!=null?inp.tol:0.01; r.ok=Math.abs(n-inp.ans)<=tol;
+    if(!r.ok){ r.msg=(Math.abs(n+inp.ans)<=tol&&inp.ans!==0)?'Fast: schau auf das Vorzeichen.':'Nicht ganz. Rechne noch einmal nach.'; }
+    return r;
+  }
+  if(inp.type==='expr'){
+    var fn=compile(v,inp.v||'x');
+    if(!fn){r.msg='Das kann ich nicht lesen. Schreibe z. B. 2x^3-x^2+3x oder 1/3 x^3.';return r;}
+    var pts=[-1.7,-0.6,0.4,1.3,2.2,3.1,4.6], h=1e-4, good=true, i;
+    try{
+      for(i=0;i<pts.length;i++){ var d=(fn(pts[i]+h)-fn(pts[i]-h))/(2*h), want=inp.deriv(pts[i]); if(!isFinite(d)||Math.abs(d-want)>1e-3*(1+Math.abs(want))){good=false;break;} }
+    }catch(e){good=false;}
+    if(!good){r.msg='Die Ableitung deiner Funktion ergibt nicht die gegebene Funktion f. Mache die Probe: ableiten!';return r;}
+    var cond=inp.cond||[];
+    for(i=0;i<cond.length;i++){ if(Math.abs(fn(cond[i][0])-cond[i][1])>1e-3){ r.msg='Die Ableitung stimmt, aber der Anfangswert nicht: Es soll '+(inp.v||'x')+'='+cond[i][0]+' den Wert '+cond[i][1]+' ergeben. Passe die Konstante an.'; return r; } }
+    r.ok=true; return r;
+  }
+  return r;
+}
+function renderTask(host,sec,task){
+  var d=document.createElement('div'); d.className='task'; d.id='task-'+task.id;
+  var h='<div class="tt"><h3>'+esc(task.title)+'</h3><span class="tag"></span></div><p>'+task.text+'</p>';
+  if(task.fig)h+='<canvas height="'+(task.fig.xr?300:200)+'" data-fig="1"></canvas><div class="leg">'+esc(task.fig.t1||'')+'</div>';
+  h+='<div class="inputs">';
+  task.inputs.forEach(function(inp,i){
+    h+='<div class="inp"><label for="i-'+task.id+'-'+i+'">'+(/\$/.test(inp.label)?inp.label:esc(inp.label))+'</label>';
+    if(inp.type==='mc'){
+      h+='<select id="i-'+task.id+'-'+i+'"><option value="">– auswählen –</option>'+inp.opts.map(function(o){return '<option>'+esc(o)+'</option>';}).join('')+'</select>';
+    } else {
+      h+='<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="i-'+task.id+'-'+i+'" placeholder="'+(inp.type==='expr'?'z. B. x^3/3+2x':'Zahl')+'">';
+    }
+    h+='<div class="fb"></div></div>';
+  });
+  h+='</div><div class="btns"><button class="pri" data-a="check">Prüfen</button><button data-a="tipp">Tipp</button><button data-a="sol">Lösung ansehen</button></div>'+
+     '<div class="summary"></div><div class="tipps"></div><div class="sol">'+task.sol+'</div>';
+  d.innerHTML=h; host.appendChild(d);
+  mathify(d);
+  var nTipp=0, ins=d.querySelectorAll('.inp'), tag=d.querySelector('.tag'), sum=d.querySelector('.summary');
+  function mark(){ var done=prog[task.id]; d.classList.toggle('done',!!done); tag.textContent=done?'geschafft':''; }
+  mark();
+  function drawFig(sol){
+    var cv=d.querySelector('canvas[data-fig]'); if(!cv)return;
+    var f=task.fig, stock=sol?cumulative(f.rate,f.xr[0],f.B0):null;
+    drawRateStock(cv,f.rate,f.xr,stock,{t1:f.t1,t2:'Bestand B(t) in l (aus den Flächen)'});
+  }
+  drawFig(false);
+  window.addEventListener('resize',function(){drawFig(d.querySelector('.sol').classList.contains('on'));});
+  d.__run=function(){
+    var okCount=0;
+    task.inputs.forEach(function(inp,i){
+      var el=d.querySelector('#i-'+task.id+'-'+i), fb=ins[i].querySelector('.fb');
+      var r=checkInput(inp,el);
+      el.classList.remove('ok','bad'); fb.className='fb'; fb.textContent='';
+      if(r.ok){el.classList.add('ok');fb.classList.add('ok');fb.textContent='richtig';okCount++;}
+      else if(el.value){el.classList.add('bad');fb.classList.add('bad');fb.textContent=r.msg;}
+      else {fb.textContent='';}
+    });
+    sum.textContent=okCount+' von '+task.inputs.length+' richtig'+(okCount===task.inputs.length?' – stark!':'');
+    if(okCount===task.inputs.length){prog[task.id]=1;saveProg();mark();updateProg();}
+    return okCount;
+  };
+  d.__fill=function(){ task.inputs.forEach(function(inp,i){ var el=d.querySelector('#i-'+task.id+'-'+i); el.value=inp.type==='mc'?inp.ans:inp.ref; }); };
+  d.addEventListener('click',function(e){
+    var a=e.target.getAttribute&&e.target.getAttribute('data-a'); if(!a)return;
+    if(a==='check')d.__run();
+    if(a==='tipp'){
+      var t=task.tipps[nTipp]; if(!t){ e.target.disabled=true; return; }
+      var div=document.createElement('div'); div.className='tipp'; div.innerHTML='<b>Tipp '+(nTipp+1)+':</b> '+t; d.querySelector('.tipps').appendChild(div); mathify(div); nTipp++;
+      if(nTipp>=task.tipps.length)e.target.disabled=true;
+    }
+    if(a==='sol'){ var s=d.querySelector('.sol'); s.classList.toggle('on'); e.target.textContent=s.classList.contains('on')?'Lösung verbergen':'Lösung ansehen'; if(s.classList.contains('on'))mathify(s); drawFig(s.classList.contains('on')); }
+  });
+  d.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT')d.__run(); });
+}
+
+/* ---------- Matrix-Löser ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function fr(n,d){ if(d<0){n=-n;d=-d;} var g=gcd(n,d); return [n/g,d/g]; }
+function fadd(a,b){return fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);}
+function fmul(a,b){return fr(a[0]*b[0],a[1]*b[1]);}
+function fdiv(a,b){return fr(a[0]*b[1],a[1]*b[0]);}
+function fparse(s){ s=s.replace(',','.'); var m=s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); function dec(x){var p=x.indexOf('.');if(p<0)return fr(parseFloat(x),1);var k=x.length-p-1;return fr(Math.round(parseFloat(x)*Math.pow(10,k)),Math.pow(10,k));}
+  if(m)return fdiv(dec(m[1]),dec(m[2])); if(/^-?\d+(\.\d+)?$/.test(s))return dec(s); return null; }
+function ftex(f){ return f[1]===1?String(f[0]):(f[0]<0?'-':'')+'\\tfrac{'+Math.abs(f[0])+'}{'+f[1]+'}'; }
+function mtex(M,sep){
+  var cols=M[0].length, spec=''; for(var j=0;j<cols;j++){spec+=(j===cols-1&&sep?'|':'')+'c';}
+  return '\\left(\\begin{array}{'+spec+'}'+M.map(function(r){return r.map(ftex).join('&');}).join('\\\\')+'\\end{array}\\right)';
+}
+function solveRref(text){
+  var rows=text.split('\n').map(function(l){return l.replace(/\|/g,' ').trim();}).filter(Boolean).map(function(l){return l.split(/[\s;]+/).map(fparse);});
+  if(!rows.length||rows.some(function(r){return r.some(function(x){return !x;});})) return {err:'Ich konnte die Zahlen nicht lesen. Beispiel: eine Zeile „1 1 1 0“ pro Gleichung.'};
+  var n=rows[0].length; if(rows.some(function(r){return r.length!==n;})) return {err:'Jede Zeile braucht gleich viele Zahlen.'};
+  var M=rows.map(function(r){return r.slice();}), steps=[{t:'Start',M:M.map(function(r){return r.slice();})}], r=0, piv=[], c, i, j;
+  var zero=[0,1],one=[1,1];
+  for(c=0;c<n-1&&r<M.length;c++){
+    var p=-1; for(i=r;i<M.length;i++){ if(M[i][c][0]!==0){p=i;break;} }
+    if(p<0)continue;
+    if(p!==r){ var tmp=M[p];M[p]=M[r];M[r]=tmp; steps.push({t:'Zeile '+(r+1)+' und Zeile '+(p+1)+' tauschen',M:M.map(function(q){return q.slice();})}); }
+    if(!(M[r][c][0]===1&&M[r][c][1]===1)){ var f0=M[r][c]; for(j=0;j<n;j++)M[r][j]=fdiv(M[r][j],f0); steps.push({t:'Zeile '+(r+1)+' durch '+ftexPlain(f0)+' teilen',M:M.map(function(q){return q.slice();})}); }
+    for(i=0;i<M.length;i++){
+      if(i===r||M[i][c][0]===0)continue; var m=M[i][c];
+      for(j=0;j<n;j++)M[i][j]=fadd(M[i][j],fmul(fr(-m[0],m[1]),M[r][j]));
+      steps.push({t:'Zeile '+(i+1)+' → Zeile '+(i+1)+(m[0]>0?' − ':' + ')+ftexPlain(fr(Math.abs(m[0]),m[1]))+'·Zeile '+(r+1),M:M.map(function(q){return q.slice();})});
+    }
+    piv.push(c); r++;
+  }
+  return {M:M,steps:steps,piv:piv,n:n};
+}
+function ftexPlain(f){return f[1]===1?String(f[0]):f[0]+'/'+f[1];}
+function initRref(){
+  var go=document.getElementById('rr-go'), out=document.getElementById('rr-out'), ta=document.getElementById('rr-in');
+  go.addEventListener('click',function(){
+    var res=solveRref(ta.value);
+    if(res.err){out.innerHTML='<div class="fb bad">'+esc(res.err)+'</div>';return;}
+    var names=['a','b','c','d','e'], n=res.n, html='';
+    res.steps.forEach(function(s,i){ html+='<div><b>'+(i===0?'Start':'Schritt '+i+': '+esc(s.t))+'</b><br>'+tex(mtex(s.M,true))+'</div>'; });
+    var M=res.M, solved=res.piv.length===n-1&&M.every(function(row,i){return i>=n-1?row[n-1][0]===0:true;}), incons=M.some(function(row){return row.slice(0,n-1).every(function(x){return x[0]===0;})&&row[n-1][0]!==0;});
+    html+='<div class="box" style="margin-top:10px"><b>Ergebnis:</b> ';
+    if(incons)html+='Das System hat keine Lösung (Widerspruch in einer Zeile).';
+    else if(!solved)html+='Das System ist nicht eindeutig lösbar (zu wenige Bedingungen). Dann fehlt eine Bedingung.';
+    else html+=tex(res.piv.map(function(c,i){return names[c]+'='+ftex(M[i][n-1]);}).join(',\\;\\;'));
+    html+='</div>'; out.innerHTML=html;
+  });
+}
+
+/* ---------- Navigation und Fortschritt ---------- */
+var SECS=[['ueber','Überblick'],['bestand','Bestand'],['stamm','Stammfunktion'],['hds','Hauptsatz'],['sach','Sachaufgaben'],['steck','Steckbrief']];
+var KL=[
+  ['Inhalte aus Klasse 11 (Ableiten, Funktionsuntersuchung)','sach','Wird in den Sachaufgaben mit gebraucht'],
+  ['Steckbriefaufgabe: Ansatz, Bedingungen, Gleichungssystem, Matrixform, f(x) angeben','steck'],
+  ['Bestände geometrisch rekonstruieren','bestand'],
+  ['Bestandsgraph skizzieren','bestand'],
+  ['Stammfunktion bilden','stamm'],
+  ['Hauptsatz der Differential- und Integralrechnung','hds'],
+  ['Bestandsfunktion aufstellen und Aufgaben im Sachzusammenhang','sach']
+];
+function secTasks(id){return T[id]||[];}
+function updateProg(){
+  var tot=0,done=0; Object.keys(T).forEach(function(k){T[k].forEach(function(t){tot++; if(prog[t.id])done++;});});
+  document.getElementById('prog').textContent=done+' von '+tot+' Aufgaben geschafft';
+  var ul=document.getElementById('klist'); if(!ul)return; ul.innerHTML='';
+  KL.forEach(function(it){
+    var li=document.createElement('li'), ts=secTasks(it[1]), d=ts.filter(function(t){return prog[t.id];}).length;
+    li.innerHTML='<a data-go="'+it[1]+'">'+esc(it[0])+'</a><span class="pill'+(d===ts.length&&ts.length?' full':'')+'">'+d+'/'+ts.length+'</span>';
+    ul.appendChild(li);
+  });
+}
+function show(id){
+  if(!SECS.some(function(s){return s[0]===id;}))id='ueber';
+  SECS.forEach(function(s){ document.getElementById(s[0]).classList.toggle('on',s[0]===id); });
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){ b.setAttribute('aria-current',b.getAttribute('data-id')===id?'true':'false'); });
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+  window.scrollTo(0,0);
+  if(id==='bestand'){ if(window.__demoRedraw)window.__demoRedraw(); Array.prototype.forEach.call(document.querySelectorAll('#t-bestand .task'),function(t){window.dispatchEvent(new Event('resize'));}); }
+}
+function init(){
+  var tabs=document.getElementById('tabs');
+  SECS.forEach(function(s){ var b=document.createElement('button'); b.textContent=s[1]; b.setAttribute('data-id',s[0]); b.addEventListener('click',function(){show(s[0]);}); tabs.appendChild(b); });
+  document.addEventListener('click',function(e){ var g=e.target.getAttribute&&e.target.getAttribute('data-go'); if(g)show(g); });
+  Object.keys(T).forEach(function(k){ var host=document.getElementById('t-'+k); T[k].forEach(function(t){renderTask(host,k,t);}); });
+  mathify(document.querySelector('main'));
+  initRref();
+  document.getElementById('rr-go').click();
+  updateProg();
+  show((location.hash||'#ueber').slice(1));
+  initDemo();
+  window.addEventListener('hashchange',function(){show((location.hash||'#ueber').slice(1));});
+  window.__NH={T:T,compile:compile,num:num,show:show};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
