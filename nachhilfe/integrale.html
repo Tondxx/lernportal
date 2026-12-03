@@ -626,7 +626,7 @@ function renderTask(host,sec,task){
   if(task.fig)h+='<canvas height="'+(task.fig.xr?300:200)+'" data-fig="1"></canvas><div class="leg">'+esc(task.fig.t1||'')+'</div>';
   h+='<div class="inputs">';
   task.inputs.forEach(function(inp,i){
-    h+='<div class="inp"><label for="i-'+task.id+'-'+i+'">'+(/\$/.test(inp.label)?inp.label:esc(inp.label))+'</label>';
+    h+='<div class="inp"><label for="i-'+task.id+'-'+i+'">'+(/\$/.test(inp.label)?inp.label:esc(inp.label).replace(/&lt;(\/?b)&gt;/g,'<$1>'))+'</label>';
     if(inp.type==='mc'){
       h+='<select id="i-'+task.id+'-'+i+'"><option value="">– auswählen –</option>'+inp.opts.map(function(o){return '<option>'+esc(o)+'</option>';}).join('')+'</select>';
     } else {
