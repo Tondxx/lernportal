@@ -42,6 +42,14 @@
       { id: 'pw-probe', typ: 'probes', titel: 'Probeklausur', kurz: 'Kurzform mit allen Operatoren, mit Uhr', klausuren: [K_PW] },
       { id: 'pw-spick', typ: 'seite', ref: 'spick', titel: 'Spickzettel', kurz: 'Alles Wichtige auf einer Seite', klausuren: [K_PW] }
     ],
+    // Englisch (03.12.2026): Hören + Mediation (Digital Immortality), Short Story „Democracy in America“. Kein Klausurtermin hinterlegt (Datum offen).
+    englisch: [
+      { id: 'en-mediation', typ: 'ordner', titel: 'Mediation (Sprachmittlung)', kurz: 'Was ist das, Aufbau, Satzbausteine, Brief aus einer Rolle', themen: ['EN1', 'EN2'].map(L) },
+      { id: 'en-faden', typ: 'ordner', titel: 'Digital Immortality & Hören', kurz: 'Rau, Liu, Kaku, Hyde als roter Faden; Hörverstehen-Strategie', themen: ['EN3', 'EN4'].map(L) },
+      { id: 'en-story', typ: 'ordner', titel: 'Short Story: Democracy in America', kurz: 'Merkmale, Handlung, Deutung, Summary und Lückentext', themen: ['EN5', 'EN6', 'EN7', 'EN8'].map(L) },
+      { id: 'en-probe', typ: 'probes', titel: 'Probeklausuren', kurz: 'Hören + Mediation, Short Story, mit Uhr' },
+      { id: 'en-spick', typ: 'seite', ref: 'spick', titel: 'Spickzettel', kurz: 'Alles Wichtige auf einer Seite' }
+    ],
     // Informatik: Stoff laut IServ „Grundlagen der Algorithmik“ (Sync 08.11.), Klausur 2 am 10.11.2026 (k-09). Stoff von der Lehrkraft nicht bestätigt.
     informatik: [
       { id: 'i-befehle', typ: 'seite', ref: 'befehle', titel: 'Beipackzettel: die Befehle', kurz: 'Alle erlaubten Befehle, ausprobieren, trainieren', klausuren: [K_INFO] },
