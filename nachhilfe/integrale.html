@@ -217,6 +217,27 @@ table.bt td,table.bt th{border:1px solid var(--line);padding:5px 8px;text-align:
       <tr><td>punktsymmetrisch zum Ursprung · achsensymmetrisch zur $y$-Achse</td><td>nur ungerade Exponenten ($b=d=0$) · nur gerade Exponenten</td></tr>
     </table></div>
   </div>
+  <div class="box merke">
+    <h3>Additionsverfahren (ohne Rechner)</h3>
+    <ol>
+      <li>Entscheide, welche Unbekannte wegfallen soll. Multipliziere eine oder beide Gleichungen so, dass vor ihr in beiden dieselbe Zahl steht.</li>
+      <li><b>Addiere</b> die Gleichungen, wenn die Vorzeichen entgegengesetzt sind ($+b$ und $-b$), sonst <b>subtrahiere</b>.</li>
+      <li>Löse die übrige Gleichung, setze das Ergebnis in eine Ausgangsgleichung ein, mache die Probe in der anderen.</li>
+    </ol>
+    <p style="margin:0">Beispiel: I: $2a+b=7$, II: $3a-b=3$. I + II: $5a=10$, $a=2$. In I: $4+b=7$, $b=3$.</p>
+  </div>
+  <div class="box merke">
+    <h3>Vorgerechnet: alle 5 Schritte</h3>
+    <p style="margin-top:0">Der Graph einer Funktion 3. Grades geht durch $P(0|1)$, hat dort eine waagerechte Tangente und im Punkt $W(1|{-1})$ einen Wendepunkt.</p>
+    <ol>
+      <li><b>Bedingungen:</b> $f(0)=1,\ f'(0)=0,\ f(1)=-1,\ f''(1)=0$</li>
+      <li><b>Ansatz:</b> $f(x)=ax^3+bx^2+cx+d$, $f'(x)=3ax^2+2bx+c$, $f''(x)=6ax+2b$</li>
+      <li><b>LGS:</b> $d=1$, $c=0$, $a+b+c+d=-1$, $6a+2b=0$</li>
+      <li><b>Lösen:</b> Mit $c=0,\ d=1$ gilt $a+b=-2$. Aus $6a+2b=0$ folgt $b=-3a$, also $a-3a=-2$, $a=1$, $b=-3$.</li>
+      <li><b>Ergebnis:</b> $f(x)=x^3-3x^2+1$</li>
+    </ol>
+    <p class="small" style="margin:0">Ein Punkt mit Namen (Hochpunkt, Wendepunkt …) liefert immer <b>zwei</b> Bedingungen: die Koordinate und die Eigenschaft.</p>
+  </div>
   <div class="box tool" id="rref">
     <h3>Matrix-Löser (wie <code>rref</code> im Rechner)</h3>
     <p class="small" style="margin-top:0">Eine Zeile pro Gleichung, Zahlen mit Leerzeichen trennen, die letzte Zahl ist die rechte Seite. Brüche wie <code>1/2</code> gehen auch. Beispiel unten: $a+b+c=0,\ 4a+b=0,\ c=3$ (Aufgabe 1).</p>
@@ -546,6 +567,19 @@ T.steck.push({id:'E0',title:'Aufgabe 0 · Bausteine in Bedingungen übersetzen',
     {k:'f',label:'Der Graph hat im Ursprung einen Sattelpunkt.',type:'mc',opts:CSEL,ans:CSEL[9]}],
   tipps:[R`Schau in die Tabelle oben. Steigung = erste Ableitung $f'$, Krümmung/Wendestelle = zweite Ableitung $f''$.`],
   sol:R`Berühren heißt: auf der Achse <b>und</b> waagerechte Tangente ($f$ und $f'$). Sattelpunkt: $f'=0$ und $f''=0$ (und der Punkt liegt bei $(0|0)$, also auch $f(0)=0$). Wendepunkt $W(1|3)$: Punkt <b>und</b> $f''(1)=0$.`});
+T.steck.push({id:'C1',title:'Aufgabe 0b · Bedingungen selbst aufschreiben',
+  text:R`Schreibe zu jedem Satz alle Bedingungen auf (noch nicht lösen!). Trenne sie mit Komma, zum Beispiel <code>f(2)=5, f'(2)=0</code>. Die Reihenfolge ist egal. Funktion 3. Grades, $f'$ schreibst du <code>f'</code> und $f''$ als <code>f''</code>.`,
+  inputs:[
+    {k:'a',label:R`Hochpunkt $H(2\,|\,5)$`,type:'cond',ans:['f(2)=5',"f'(2)=0"]},
+    {k:'b',label:R`Wendepunkt $W(1\,|\,{-2})$, dort Steigung $-3$`,type:'cond',ans:['f(1)=-2',"f''(1)=0","f'(1)=-3"]},
+    {k:'c',label:R`geht durch den Ursprung und berührt die $x$-Achse bei $x=4$`,type:'cond',ans:['f(0)=0','f(4)=0',"f'(4)=0"]},
+    {k:'d',label:R`schneidet die $y$-Achse bei $6$, Sattelpunkt bei $x=2$`,type:'cond',ans:['f(0)=6',"f'(2)=0","f''(2)=0"]}],
+  tipps:[R`Ein Punkt mit Namen (Hoch-, Tief-, Wendepunkt) liefert zwei Bedingungen: der Punkt selbst und die Eigenschaft ($f'=0$ bzw. $f''=0$).`,
+         R`„Berührt die $x$-Achse“ heißt: Der Graph liegt dort auf der Achse ($f=0$) und hat eine waagerechte Tangente ($f'=0$). Der Sattelpunkt hat $f'=0$ und $f''=0$.`],
+  sol:R`<ul><li>$H(2|5)$: $f(2)=5$ und $f'(2)=0$</li>
+    <li>$W(1|-2)$ mit Steigung $-3$: $f(1)=-2$, $f''(1)=0$, $f'(1)=-3$</li>
+    <li>Ursprung und Berührung bei $x=4$: $f(0)=0$, $f(4)=0$, $f'(4)=0$</li>
+    <li>$y$-Achse bei $6$, Sattelpunkt bei $x=2$: $f(0)=6$, $f'(2)=0$, $f''(2)=0$ (die Höhe des Sattelpunkts ist nicht gegeben, deshalb kein $f(2)=\dots$)</li></ul>`});
 
 T.steck.push({id:'G1',title:'Aufgabe 1 · Additionsverfahren (ohne Hilfsmittel)',
   text:R`Löse ohne Rechner mit dem Additionsverfahren: $\;\text{I: } 2a+b=7\;$ und $\;\text{II: } 3a-b=3$.`,
@@ -557,6 +591,21 @@ T.steck.push({id:'G2',title:'Aufgabe 2 · Additionsverfahren mit Vorbereitung',
   inputs:[{k:'a',label:'a =',type:'num',ans:3,ref:'3'},{k:'b',label:'b =',type:'num',ans:2,ref:'2'}],
   tipps:[R`Rechne I mal $2$: $6a+4b=26$. Subtrahiere II: $5a=15$.`],
   sol:R`$2\cdot$I: $6a+4b=26$. Minus II: $5a=15$ → $a=3$. In II: $3+4b=11$ → $b=2$. Probe in I: $9+4=13$ ✓`});
+T.steck.push({id:'G3',title:'Aufgabe 3 · Additionsverfahren',
+  text:R`$\text{I: } a+b=5\;$ und $\;\text{II: } a-b=1$.`,
+  inputs:[{k:'a',label:'a =',type:'num',ans:3,ref:'3'},{k:'b',label:'b =',type:'num',ans:2,ref:'2'}],
+  tipps:[R`$+b$ und $-b$: Addiere die Gleichungen, dann fällt $b$ weg.`],
+  sol:R`I + II: $2a=6$ → $a=3$. In I: $3+b=5$ → $b=2$. Probe in II: $3-2=1$ ✓`});
+T.steck.push({id:'G4',title:'Aufgabe 4 · Additionsverfahren',
+  text:R`$\text{I: } 2a+3b=12\;$ und $\;\text{II: } 4a-b=10$.`,
+  inputs:[{k:'a',label:'a =',type:'num',ans:3,ref:'3'},{k:'b',label:'b =',type:'num',ans:2,ref:'2'}],
+  tipps:[R`Multipliziere II mit $3$: $12a-3b=30$. Jetzt steht $+3b$ in I und $-3b$ in II.`],
+  sol:R`$3\cdot$II: $12a-3b=30$. Plus I: $14a=42$ → $a=3$. In I: $6+3b=12$ → $b=2$. Probe in II: $12-2=10$ ✓`});
+T.steck.push({id:'G5',title:'Aufgabe 5 · Additionsverfahren',
+  text:R`$\text{I: } 3a+2b=7\;$ und $\;\text{II: } 5a+4b=13$.`,
+  inputs:[{k:'a',label:'a =',type:'num',ans:1,ref:'1'},{k:'b',label:'b =',type:'num',ans:2,ref:'2'}],
+  tipps:[R`Multipliziere I mit $2$: $6a+4b=14$. Dann subtrahierst du II.`],
+  sol:R`$2\cdot$I: $6a+4b=14$. Minus II: $a=1$. In I: $3+2b=7$ → $b=2$. Probe in II: $5+8=13$ ✓`});
 
 function steckTask(id,title,text,deg,coefs,tipps,sol){
   var names=deg===2?['a','b','c']:['a','b','c','d'];
@@ -590,6 +639,18 @@ T.steck.push(steckTask('E4','Aufgabe 6 · Textaufgabe: Rampe',
   LGS: $d=4,\quad c=0,\quad 216a+36b+6c+d=0,\quad 108a+12b+c=0$.<br>
   Mit $c=0,\ d=4$: $216a+36b=-4$ und $108a+12b=0$ → $b=-9a$ → $216a-324a=-108a=-4$ → $a=\tfrac1{27}$, $b=-\tfrac13$.</p>
   <p><b>$f(x)=\tfrac1{27}x^3-\tfrac13x^2+4$.</b> Probe: $f(6)=8-12+4=0$ ✓.</p>`));
+T.steck.push(steckTask('E5','Aufgabe 7 · Bedingungen selbst finden',
+  R`Der Graph einer Funktion 3. Grades geht durch den Ursprung, hat bei $x=2$ einen Tiefpunkt mit der Höhe $-4$ und bei $x=1$ eine Wendestelle. Bestimme $f(x)=ax^3+bx^2+cx+d$. Schreibe zuerst die Bedingungen auf Papier auf.`,3,[1,-3,0,0],
+  [R`Bedingungen: $f(0)=0$, $f(2)=-4$, $f'(2)=0$, $f''(1)=0$.`,R`$f(0)=0$ ergibt sofort $d=0$. $f''(1)=6a+2b=0$ ergibt $b=-3a$.`],
+  R`<p>Bedingungen: $f(0)=0$, $f(2)=-4$, $f'(2)=0$, $f''(1)=0$.<br>
+  LGS: $d=0,\quad 8a+4b+2c+d=-4,\quad 12a+4b+c=0,\quad 6a+2b=0$.<br>
+  Mit $d=0$ und $b=-3a$: $-4a+2c=-4$ und $c=0$ (denn $12a-12a+c=0$). Also $a=1$, $b=-3$.</p>
+  <p><b>$f(x)=x^3-3x^2$.</b> Probe: $f(2)=8-12=-4$ ✓, $f'(2)=12-12=0$ ✓, $f''(1)=6-6=0$ ✓.</p>`));
+T.steck.push(steckTask('E6','Aufgabe 8 · Symmetrie',
+  R`Der Graph einer Funktion 3. Grades ist punktsymmetrisch zum Ursprung und hat den Tiefpunkt $T(1\,|\,{-2})$. Bestimme $f(x)=ax^3+bx^2+cx+d$.`,3,[1,0,-3,0],
+  [R`Punktsymmetrisch zum Ursprung: $b=0$ und $d=0$. Dazu $f(1)=-2$ und $f'(1)=0$.`],
+  R`<p>Bedingungen: $b=0$, $d=0$, $f(1)=-2$, $f'(1)=0$. Mit $b=d=0$: $a+c=-2$ und $3a+c=0$ → Subtraktion: $2a=2$, $a=1$, $c=-3$.</p>
+  <p><b>$f(x)=x^3-3x$.</b> Probe: $f(1)=1-3=-2$ ✓, $f'(1)=3-3=0$ ✓.</p>`));
 
 /* ---------- Aufgaben rendern ---------- */
 var TITLES={bestand:'Bestand',stamm:'Stammfunktion',hds:'Hauptsatz',sach:'Sachaufgaben',steck:'Steckbrief'};
@@ -604,6 +665,15 @@ function checkInput(inp,el){
     if(isNaN(n)){r.msg='Das kann ich nicht lesen. Schreibe z. B. 12, -3,5 oder 32/3.';return r;}
     var tol=inp.tol!=null?inp.tol:0.01; r.ok=Math.abs(n-inp.ans)<=tol;
     if(!r.ok){ r.msg=(Math.abs(n+inp.ans)<=tol&&inp.ans!==0)?'Fast: schau auf das Vorzeichen.':'Nicht ganz. Rechne noch einmal nach.'; }
+    return r;
+  }
+  if(inp.type==='cond'){
+    var nc=function(s){return s.toLowerCase().replace(/[−–]/g,'-').replace(/[´`′’‘]/g,"'").replace(/"/g,"''").replace(/\s+/g,'');};
+    var got=v.split(/[,;\n]|\bund\b/).map(nc).filter(Boolean), want=inp.ans.map(nc);
+    var uniq=got.filter(function(x,i){return got.indexOf(x)===i;});
+    var miss=want.filter(function(x){return uniq.indexOf(x)<0;}), extra=uniq.filter(function(x){return want.indexOf(x)<0;});
+    if(!miss.length&&!extra.length){r.ok=true;return r;}
+    r.msg=(miss.length?'Es fehlt noch mindestens eine Bedingung. ':'')+(extra.length?'Eine deiner Bedingungen passt nicht (Stelle und Ableitung prüfen).':'');
     return r;
   }
   if(inp.type==='expr'){
@@ -630,7 +700,7 @@ function renderTask(host,sec,task){
     if(inp.type==='mc'){
       h+='<select id="i-'+task.id+'-'+i+'"><option value="">– auswählen –</option>'+inp.opts.map(function(o){return '<option>'+esc(o)+'</option>';}).join('')+'</select>';
     } else {
-      h+='<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="i-'+task.id+'-'+i+'" placeholder="'+(inp.type==='expr'?'z. B. x^3/3+2x':'Zahl')+'">';
+      h+='<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="i-'+task.id+'-'+i+'" placeholder="'+(inp.type==='expr'?'z. B. x^3/3+2x':inp.type==='cond'?"z. B. f(2)=5, f'(2)=0":'Zahl')+'">';
     }
     h+='<div class="fb"></div></div>';
   });
@@ -662,7 +732,7 @@ function renderTask(host,sec,task){
     if(okCount===task.inputs.length){prog[task.id]=1;saveProg();mark();updateProg();}
     return okCount;
   };
-  d.__fill=function(){ task.inputs.forEach(function(inp,i){ var el=d.querySelector('#i-'+task.id+'-'+i); el.value=inp.type==='mc'?inp.ans:inp.ref; }); };
+  d.__fill=function(){ task.inputs.forEach(function(inp,i){ var el=d.querySelector('#i-'+task.id+'-'+i); el.value=inp.type==='mc'?inp.ans:inp.type==='cond'?inp.ans.join(', '):inp.ref; }); };
   d.addEventListener('click',function(e){
     var a=e.target.getAttribute&&e.target.getAttribute('data-a'); if(!a)return;
     if(a==='check')d.__run();
