@@ -192,6 +192,36 @@ table.bt td,table.bt th{border:1px solid var(--line);padding:5px 8px;text-align:
   <div id="t-sach"></div>
 </section>
 
+<!-- ============ FUNKTIONSUNTERSUCHUNG ============ -->
+<section id="fu">
+  <h2>Funktionsuntersuchung: Merkmale mit der 1., 2. und 3. Ableitung</h2>
+  <div class="box merke">
+    <h3>Merke: was welche Ableitung verrät</h3>
+    <div style="overflow-x:auto"><table class="bt">
+      <tr><th>Merkmal</th><th>Bedingung</th><th>Ableitung</th></tr>
+      <tr><td>Nullstelle</td><td>$f(x)=0$</td><td>keine</td></tr>
+      <tr><td>steigt / fällt</td><td>$f'(x)>0$ / $f'(x)<0$</td><td>1.</td></tr>
+      <tr><td>Extremstelle</td><td>$f'(x)=0$ und $f''(x)\neq0$</td><td>1. und 2.</td></tr>
+      <tr><td>Hochpunkt</td><td>$f'(x)=0$ und $f''(x)<0$</td><td>1. und 2.</td></tr>
+      <tr><td>Tiefpunkt</td><td>$f'(x)=0$ und $f''(x)>0$</td><td>1. und 2.</td></tr>
+      <tr><td>Linkskurve / Rechtskurve</td><td>$f''(x)>0$ / $f''(x)<0$</td><td>2.</td></tr>
+      <tr><td>Wendestelle</td><td>$f''(x)=0$ und $f'''(x)\neq0$</td><td>2. und 3.</td></tr>
+      <tr><td>Sattelpunkt</td><td>$f'(x)=0$, $f''(x)=0$ (und $f'''(x)\neq0$)</td><td>1., 2., 3.</td></tr>
+      <tr><td>stärkste Zunahme / Abnahme von $f$</td><td>Wendestelle von $f$ (dort ist $f'$ am größten/kleinsten)</td><td>2.</td></tr>
+    </table></div>
+    <p style="margin:10px 0 4px"><b>Vorgehen:</b></p>
+    <ol>
+      <li>$f'$, $f''$, $f'''$ bilden.</li>
+      <li>$f'(x)=0$ lösen → mögliche Extremstellen.</li>
+      <li>Jede Lösung in $f''$ einsetzen: $<0$ Hochpunkt, $>0$ Tiefpunkt. Ist $f''=0$, dann Sattelpunkt prüfen.</li>
+      <li>Den $y$-Wert in $f$ (nicht in $f'$!) ausrechnen.</li>
+      <li>$f''(x)=0$ lösen, mit $f'''\neq0$ prüfen → Wendepunkt, wieder $y$-Wert in $f$.</li>
+    </ol>
+    <p class="small" style="margin:0"><b>Im Sachkontext:</b> Bei „größte/kleinste Zahl im Zeitraum“ immer auch die Ränder des Zeitraums ausrechnen und vergleichen.</p>
+  </div>
+  <div id="t-fu"></div>
+</section>
+
 <!-- ============ STECKBRIEF ============ -->
 <section id="steck">
   <h2>Steckbriefaufgaben</h2>
@@ -405,7 +435,7 @@ function initDemo(){
 }
 
 /* ---------- Aufgaben ---------- */
-var T={bestand:[],stamm:[],hds:[],sach:[],steck:[]};
+var T={bestand:[],stamm:[],hds:[],sach:[],fu:[],steck:[]};
 
 /* A1: Tank mit Rate als Linienzug */
 var rateA1=function(t){ if(t<=10)return 4; if(t<=20)return 4-0.8*(t-10); return -4; };
@@ -652,13 +682,100 @@ T.steck.push(steckTask('E6','Aufgabe 8 · Symmetrie',
   R`<p>Bedingungen: $b=0$, $d=0$, $f(1)=-2$, $f'(1)=0$. Mit $b=d=0$: $a+c=-2$ und $3a+c=0$ → Subtraktion: $2a=2$, $a=1$, $c=-3$.</p>
   <p><b>$f(x)=x^3-3x$.</b> Probe: $f(1)=1-3=-2$ ✓, $f'(1)=3-3=0$ ✓.</p>`));
 
+/* F: Funktionsuntersuchung */
+T.fu.push({id:'F1',title:'Aufgabe 1 · Ableitungen bilden',
+  text:R`Gegeben ist $f(x)=x^3-3x^2+2$. Bilde die ersten drei Ableitungen.`,
+  inputs:[
+    {k:'a',label:R`$f'(x)=$`,type:'fun',f:function(x){return 3*x*x-6*x;},ref:'3x^2-6x'},
+    {k:'b',label:R`$f''(x)=$`,type:'fun',f:function(x){return 6*x-6;},ref:'6x-6'},
+    {k:'c',label:R`$f'''(x)=$`,type:'num',ans:6,ref:'6'}],
+  tipps:[R`Ableitungsregel: Exponent nach vorn als Faktor, Exponent um 1 verkleinern. $x^3\to3x^2$.`,
+         R`Eine Zahl allein ($+2$) fällt beim Ableiten weg. Ein $x$ allein ($6x$) wird zur Zahl $6$.`],
+  sol:R`$f'(x)=3x^2-6x$, $\;f''(x)=6x-6$, $\;f'''(x)=6$. Bei jedem Schritt die Regel auf jeden Summanden einzeln anwenden.`});
+
+T.fu.push({id:'F2',title:'Aufgabe 2 · Extrem- und Wendepunkte',
+  text:R`Untersuche $f(x)=x^3-6x^2+9x+1$ auf Extrem- und Wendepunkte. Es gilt $f'(x)=3x^2-12x+9$, $f''(x)=6x-12$, $f'''(x)=6$.`,
+  inputs:[
+    {k:'a',label:R`$x$-Wert des Hochpunkts`,type:'num',ans:1,ref:'1'},
+    {k:'b',label:R`$y$-Wert des Hochpunkts`,type:'num',ans:5,ref:'5'},
+    {k:'c',label:R`$x$-Wert des Tiefpunkts`,type:'num',ans:3,ref:'3'},
+    {k:'d',label:R`$y$-Wert des Tiefpunkts`,type:'num',ans:1,ref:'1'},
+    {k:'e',label:R`$x$-Wert des Wendepunkts`,type:'num',ans:2,ref:'2'},
+    {k:'f',label:R`$y$-Wert des Wendepunkts`,type:'num',ans:3,ref:'3'},
+    {k:'g',label:R`Für $x<2$ ist der Graph ...`,type:'mc',opts:["Rechtskurve (f'' < 0)","Linkskurve (f'' > 0)"],ans:"Rechtskurve (f'' < 0)",hint:R`Setze eine Zahl kleiner als 2 in f'' ein und schau auf das Vorzeichen.`}],
+  tipps:[R`$f'(x)=0$: $3x^2-12x+9=0$. Teile durch $3$: $x^2-4x+3=0$, das ergibt $x=1$ oder $x=3$.`,
+         R`Setze $x=1$ und $x=3$ in $f''$ ein: $f''(1)=-6<0$ (Hochpunkt), $f''(3)=6>0$ (Tiefpunkt).`,
+         R`Die $y$-Werte kommen aus $f$, nicht aus $f'$: $f(1)=\dots$, $f(3)=\dots$.`,
+         R`Wendestelle: $f''(x)=6x-12=0$.`],
+  sol:R`<ul><li>$f'(x)=0$: $x^2-4x+3=0$ → $x_1=1$, $x_2=3$.</li>
+    <li>$f''(1)=-6<0$ → <b>Hochpunkt</b> $H(1|f(1))$, $f(1)=1-6+9+1=5$.</li>
+    <li>$f''(3)=6>0$ → <b>Tiefpunkt</b> $T(3|f(3))$, $f(3)=27-54+27+1=1$.</li>
+    <li>$f''(x)=0$: $x=2$, $f'''(2)=6\neq0$ → <b>Wendepunkt</b> $W(2|f(2))$, $f(2)=8-24+18+1=3$.</li>
+    <li>Krümmung: $f''(0)=-12<0$, also für $x<2$ eine <b>Rechtskurve</b>, für $x>2$ eine Linkskurve.</li></ul>`});
+
+T.fu.push({id:'F3',title:'Aufgabe 3 · Sattelpunkt',
+  text:R`Gegeben ist $f(x)=x^3-3x^2+3x$ mit $f'(x)=3(x-1)^2$, $f''(x)=6x-6$ und $f'''(x)=6$. Hat der Graph einen Extrempunkt?`,
+  inputs:[
+    {k:'a',label:R`Stelle mit $f'(x)=0$`,type:'num',ans:1,ref:'1'},
+    {k:'b',label:R`$f''(1)=$`,type:'num',ans:0,ref:'0'},
+    {k:'c',label:R`$y$-Wert $f(1)=$`,type:'num',ans:1,ref:'1'},
+    {k:'d',label:R`Art des Punkts $(1|1)$`,type:'mc',opts:['Hochpunkt','Tiefpunkt','Sattelpunkt'],ans:'Sattelpunkt',hint:R`Wenn f'' dort 0 ist, kann man mit f'' nichts entscheiden. Schau auf f' vor und nach der Stelle.`}],
+  tipps:[R`$3(x-1)^2=0$ hat nur die Lösung $x=1$.`,
+         R`$f''(1)=0$: Das Kriterium mit $f''$ entscheidet nichts. $f'(x)=3(x-1)^2\ge0$ wechselt bei $x=1$ das Vorzeichen nicht.`],
+  sol:R`$f'(x)=0$ ergibt $x=1$. $f''(1)=0$, deshalb gibt es keinen Hoch- oder Tiefpunkt. $f'$ ist links und rechts von $1$ positiv (Quadrat!), der Graph steigt also auf beiden Seiten und hat nur eine waagerechte Stelle: ein <b>Sattelpunkt</b> $S(1|1)$ mit $f(1)=1-3+3=1$. Dazu passt $f'''(1)=6\neq0$.`});
+
+var FA=['Nullstelle, Vorzeichenwechsel von − nach +','Nullstelle, Vorzeichenwechsel von + nach −','Extrempunkt (Hoch- oder Tiefpunkt)','Berührpunkt auf der x-Achse (Extrempunkt mit Wert 0)','verläuft unterhalb der x-Achse','ist fallend'];
+T.fu.push({id:'F4',title:'Aufgabe 4 · Graph und Änderungsgraph (Zuordnung)',
+  text:R`Der Graph von $f'$ ist der „Änderungsgraph“ von $f$: Er zeigt die Steigung von $f$. Was folgt für den Graphen von $f'$?`,
+  inputs:[
+    {k:'a',label:R`$f$ hat einen Tiefpunkt`,type:'mc',opts:FA,ans:FA[0]},
+    {k:'b',label:R`$f$ hat einen Hochpunkt`,type:'mc',opts:FA,ans:FA[1]},
+    {k:'c',label:R`$f$ hat einen Wendepunkt`,type:'mc',opts:FA,ans:FA[2]},
+    {k:'d',label:R`$f$ hat einen Sattelpunkt`,type:'mc',opts:FA,ans:FA[3]},
+    {k:'e',label:R`$f$ ist auf einem Intervall fallend`,type:'mc',opts:FA,ans:FA[4]},
+    {k:'f',label:R`$f$ ist auf einem Intervall eine Rechtskurve`,type:'mc',opts:FA,ans:FA[5]}],
+  tipps:[R`Der Wert von $f'$ ist die Steigung von $f$. Hoch- und Tiefpunkte von $f$ haben Steigung $0$.`,
+         R`Wendepunkt von $f$: Die Steigung ist dort am größten oder kleinsten, also hat $f'$ dort einen Extrempunkt.`],
+  sol:R`<ul><li>Tiefpunkt: $f$ fällt, dann steigt: $f'$ geht von $-$ nach $+$.</li>
+    <li>Hochpunkt: $f'$ geht von $+$ nach $-$.</li>
+    <li>Wendepunkt: $f''=0$, also hat $f'$ einen Extrempunkt.</li>
+    <li>Sattelpunkt: $f'=0$ ohne Vorzeichenwechsel, $f'$ berührt die Achse.</li>
+    <li>$f$ fallend heißt $f'<0$: Graph von $f'$ unter der Achse.</li>
+    <li>Rechtskurve heißt $f''<0$: $f'$ ist dort fallend.</li></ul>`});
+
+T.fu.push({id:'F5',title:'Aufgabe 5 · Sachkontext: Besucher einer Website',
+  text:R`Die Zahl der Besucher einer Website (in Hundert) wird $t$ Tage nach dem Start durch $f(t)=-t^3+9t^2-15t+20$ beschrieben ($0\le t\le 6$). Es gilt $f'(t)=-3t^2+18t-15$ und $f''(t)=-6t+18$.`,
+  inputs:[
+    {k:'a',label:R`Tag mit der <b>größten</b> Besucherzahl`,type:'num',ans:5,ref:'5'},
+    {k:'b',label:R`größte Besucherzahl (in Hundert)`,type:'num',ans:45,ref:'45'},
+    {k:'c',label:R`Tag mit der <b>kleinsten</b> Besucherzahl`,type:'num',ans:1,ref:'1'},
+    {k:'d',label:R`kleinste Besucherzahl (in Hundert)`,type:'num',ans:13,ref:'13'},
+    {k:'e',label:R`Tag mit der <b>stärksten Zunahme</b>`,type:'num',ans:3,ref:'3'},
+    {k:'f',label:R`Zunahme zu diesem Zeitpunkt (Hundert pro Tag)`,type:'num',ans:12,ref:'12'},
+    {k:'g',label:R`$f'(0)$ (Zahl mit Vorzeichen)`,type:'num',ans:-15,ref:'-15'}],
+  tipps:[R`Größte und kleinste Zahl: $f'(t)=0$. Es gilt $-3(t-1)(t-5)=0$, also $t=1$ und $t=5$. Mit $f''$ den Typ bestimmen, dann $f$ dort berechnen.`,
+         R`Vergleiche mit den Rändern: $f(0)=20$ und $f(6)=38$.`,
+         R`Stärkste Zunahme heißt: größte Steigung von $f$, also Maximum von $f'$, also $f''(t)=0$.`],
+  sol:R`<p>$f'(t)=0$ → $t=1$ oder $t=5$. $f''(1)=12>0$ → Tiefpunkt mit $f(1)=13$; $f''(5)=-12<0$ → Hochpunkt mit $f(5)=45$. Ränder: $f(0)=20$, $f(6)=38$.</p>
+    <p><b>Größte Besucherzahl:</b> am Tag 5 mit $45$ Hundert (4500). <b>Kleinste:</b> am Tag 1 mit $13$ Hundert (1300).</p>
+    <p><b>Stärkste Zunahme:</b> $f''(t)=-6t+18=0$ → $t=3$, $f'(3)=-27+54-15=12$: etwa $1200$ Besucher mehr pro Tag. Ränder: $f'(0)=f'(6)=-15$, also kleiner.</p>
+    <p>$f'(0)=-15$: Zu Beginn sinkt die Besucherzahl um $15$ Hundert pro Tag.</p>`});
+
 /* ---------- Aufgaben rendern ---------- */
 var TITLES={bestand:'Bestand',stamm:'Stammfunktion',hds:'Hauptsatz',sach:'Sachaufgaben',steck:'Steckbrief'};
 function checkInput(inp,el){
   var v=el.value, r={ok:false,msg:''};
   if(inp.type==='mc'){
     if(!v){r.msg='Bitte etwas auswählen.';return r;}
-    r.ok=(v===inp.ans); if(!r.ok)r.msg='Das passt noch nicht. Denk an die Steigung des Bestands.'; return r;
+    r.ok=(v===inp.ans); if(!r.ok)r.msg=inp.hint||'Das passt noch nicht. Denk an die Steigung des Bestands.'; return r;
+  }
+  if(inp.type==='fun'){
+    var g=compile(v,'x');
+    if(!g){r.msg='Das kann ich nicht lesen. Schreibe z. B. 3x^2-6x.';return r;}
+    var q=[-2.3,-1,0.5,1.7,3,4.4], k, same=true;
+    try{ for(k=0;k<q.length;k++){ var w=inp.f(q[k]); if(!isFinite(g(q[k]))||Math.abs(g(q[k])-w)>1e-6*(1+Math.abs(w))){same=false;break;} } }catch(e){same=false;}
+    r.ok=same; if(!same)r.msg='Das stimmt noch nicht. Leite Summand für Summand ab (Exponent nach vorn, Exponent minus 1).';
+    return r;
   }
   if(inp.type==='num'){
     var n=num(v);
@@ -700,7 +817,7 @@ function renderTask(host,sec,task){
     if(inp.type==='mc'){
       h+='<select id="i-'+task.id+'-'+i+'"><option value="">– auswählen –</option>'+inp.opts.map(function(o){return '<option>'+esc(o)+'</option>';}).join('')+'</select>';
     } else {
-      h+='<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="i-'+task.id+'-'+i+'" placeholder="'+(inp.type==='expr'?'z. B. x^3/3+2x':inp.type==='cond'?"z. B. f(2)=5, f'(2)=0":'Zahl')+'">';
+      h+='<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="i-'+task.id+'-'+i+'" placeholder="'+(inp.type==='expr'?'z. B. x^3/3+2x':inp.type==='cond'?"z. B. f(2)=5, f'(2)=0":inp.type==='fun'?'z. B. 3x^2-6x':'Zahl')+'">';
     }
     h+='<div class="fb"></div></div>';
   });
@@ -797,9 +914,9 @@ function initRref(){
 }
 
 /* ---------- Navigation und Fortschritt ---------- */
-var SECS=[['ueber','Überblick'],['bestand','Bestand'],['stamm','Stammfunktion'],['hds','Hauptsatz'],['sach','Sachaufgaben'],['steck','Steckbrief']];
+var SECS=[['ueber','Überblick'],['bestand','Bestand'],['stamm','Stammfunktion'],['hds','Hauptsatz'],['sach','Sachaufgaben'],['fu','Funktionsuntersuchung'],['steck','Steckbrief']];
 var KL=[
-  ['Inhalte aus Klasse 11 (Ableiten, Funktionsuntersuchung)','sach','Wird in den Sachaufgaben mit gebraucht'],
+  ['Inhalte aus Klasse 11 (Ableiten, Funktionsuntersuchung, Graph und Änderungsgraph)','fu'],
   ['Steckbriefaufgabe: Ansatz, Bedingungen, Gleichungssystem, Matrixform, f(x) angeben','steck'],
   ['Bestände geometrisch rekonstruieren','bestand'],
   ['Bestandsgraph skizzieren','bestand'],
